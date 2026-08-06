@@ -688,6 +688,10 @@ class AppSettingsScreen extends StatelessWidget {
               value: 'lipo',
               child: Text(context.l10n.appSettings_batteryLipo),
             ),
+            DropdownMenuItem(
+              value: 'lipo_hv',
+              child: Text(context.l10n.appSettings_batteryLipoHv),
+            ),
           ],
         ),
       ],
