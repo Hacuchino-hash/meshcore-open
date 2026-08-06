@@ -2,9 +2,8 @@ name: Build
 
 on:
   push:
-    branches:
-      - main
   pull_request:
+  workflow_dispatch:
 
 jobs:
   android:
@@ -29,7 +28,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
       - run: flutter pub get
+      - run: flutter analyze --fatal-infos --fatal-warnings lib
+      - run: dart format --output=none --set-exit-if-changed lib
       - run: flutter build apk --release --no-pub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
 
   ios:
     runs-on: macos-latest
