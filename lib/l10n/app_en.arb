@@ -914,6 +914,7 @@
   "chat_pathDeviceNotConfirmed": "Device not confirmed yet.",
   "chat_type": "Type",
   "chat_path": "Path",
+  "chat_pathHashWidth": "Path hash width",
   "chat_publicKey": "Public Key",
   "chat_compressOutgoingMessages": "Compress outgoing messages",
   "chat_floodForced": "Flood (forced)",

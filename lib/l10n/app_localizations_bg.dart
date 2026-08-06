@@ -1782,6 +1782,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get chat_path => 'Път';
 
   @override
+  String get chat_pathHashWidth => 'Path hash width';
+
+  @override
   String get chat_publicKey => 'Публичен ключ';
 
   @override

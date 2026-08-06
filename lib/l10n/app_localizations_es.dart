@@ -1777,6 +1777,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chat_path => 'Ruta';
 
   @override
+  String get chat_pathHashWidth => 'Path hash width';
+
+  @override
   String get chat_publicKey => 'Clave pública';
 
   @override

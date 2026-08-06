@@ -1677,6 +1677,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chat_path => '路径';
 
   @override
+  String get chat_pathHashWidth => 'Path hash width';
+
+  @override
   String get chat_publicKey => '公钥';
 
   @override

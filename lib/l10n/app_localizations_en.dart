@@ -1748,6 +1748,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chat_path => 'Path';
 
   @override
+  String get chat_pathHashWidth => 'Path hash width';
+
+  @override
   String get chat_publicKey => 'Public Key';
 
   @override

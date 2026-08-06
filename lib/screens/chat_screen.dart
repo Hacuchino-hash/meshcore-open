@@ -831,6 +831,11 @@ class _ChatScreenState extends State<ChatScreen> {
                   pathHashByteWidth: connector.pathHashByteWidth,
                 ),
               ),
+              if (contact.pathHashWidth != null)
+                _buildInfoRow(
+                  context.l10n.chat_pathHashWidth,
+                  _pathHashWidthLabel(context, contact.pathHashWidth!),
+                ),
               _buildInfoRow(
                 context.l10n.contact_lastSeen,
                 _formatContactLastMessage(contact.lastMessageAt),
@@ -852,6 +857,16 @@ class _ChatScreenState extends State<ChatScreen> {
         ],
       ),
     );
+  }
+
+  String _pathHashWidthLabel(BuildContext context, int width) {
+    final l10n = context.l10n;
+    return switch (width.clamp(1, 4).toInt()) {
+      1 => l10n.repeater_pathHashModeOption0,
+      2 => l10n.repeater_pathHashModeOption1,
+      3 => l10n.repeater_pathHashModeOption2,
+      _ => l10n.repeater_pathHashModeOption3,
+    };
   }
 
   void _showContactSettings(BuildContext context) {

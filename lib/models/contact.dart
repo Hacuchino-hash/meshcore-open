@@ -10,6 +10,10 @@ class Contact {
   final int flags;
   final int pathLength; // -1 = flood, 0+ = direct hops (from device)
   final Uint8List path; // Path bytes from device
+  /// Path hash width this contact's path was encoded with (1 to 4 bytes per
+  /// hop), taken from the top 2 bits of the path length byte. Null when the
+  /// path is flood or the value came from storage written before this existed.
+  final int? pathHashWidth;
   final int?
   pathOverride; // User's path override: -1 = force flood, null = auto
   final Uint8List? pathOverrideBytes; // User's path override bytes
@@ -29,6 +33,7 @@ class Contact {
     this.flags = 0,
     required this.pathLength,
     required this.path,
+    this.pathHashWidth,
     this.pathOverride,
     this.pathOverrideBytes,
     this.latitude,
@@ -91,6 +96,7 @@ class Contact {
     DateTime? lastModified,
     bool? isActive,
     Uint8List? rawPacket,
+    int? pathHashWidth,
   }) {
     return Contact(
       publicKey: publicKey ?? this.publicKey,
@@ -112,6 +118,7 @@ class Contact {
       lastModified: lastModified ?? this.lastModified,
       isActive: isActive ?? this.isActive,
       rawPacket: rawPacket ?? this.rawPacket,
+      pathHashWidth: pathHashWidth ?? this.pathHashWidth,
     );
   }
 
@@ -168,12 +175,14 @@ class Contact {
       final pathLen = reader.readByte();
       int hopCount = 0;
       int byteLen = 0;
+      int? hashWidth;
       if (pathLen == 0xFF) {
         hopCount = -1;
       } else {
         final mode = (pathLen & 0xC0) >> 6;
         hopCount = pathLen & 0x3F;
         final width = mode + 1;
+        hashWidth = width;
         byteLen = hopCount * width;
       }
       final safePathLen = byteLen > 0
@@ -225,6 +234,7 @@ class Contact {
         flags: flags,
         pathLength: hopCount,
         path: pathBytes,
+        pathHashWidth: hashWidth,
         latitude: lat,
         longitude: lon,
         lastSeen: DateTime.fromMillisecondsSinceEpoch(

@@ -28,6 +28,9 @@ extension ContactLocalization on Contact {
     AppLocalizations l10n, {
     int pathHashByteWidth = pathHashSize,
   }) {
+    // a contact's path is encoded with the sending node's hash width, which is
+    // not necessarily the local node's setting
+    pathHashByteWidth = pathHashWidth ?? pathHashByteWidth;
     if (pathOverride != null) {
       if (pathOverride! < 0) return l10n.chat_floodForced;
       if (pathOverride == 0) return l10n.chat_directForced;

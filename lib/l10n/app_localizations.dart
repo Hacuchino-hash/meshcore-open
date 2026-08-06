@@ -3232,6 +3232,12 @@ abstract class AppLocalizations {
   /// **'Path'**
   String get chat_path;
 
+  /// No description provided for @chat_pathHashWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Path hash width'**
+  String get chat_pathHashWidth;
+
   /// No description provided for @chat_publicKey.
   ///
   /// In en, this message translates to:
