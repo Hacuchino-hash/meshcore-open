@@ -1825,6 +1825,24 @@ abstract class AppLocalizations {
   /// **'Contributors'**
   String get about_contributors;
 
+  /// No description provided for @nodakmesh_aboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A MeshCore app for the NodakMesh community in North Dakota and Minnesota.'**
+  String get nodakmesh_aboutDescription;
+
+  /// No description provided for @nodakmesh_website.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get nodakmesh_website;
+
+  /// No description provided for @nodakmesh_basedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on MeshCore Open by zjs81 and contributors (MIT License)'**
+  String get nodakmesh_basedOn;
+
   /// No description provided for @settings_infoName.
   ///
   /// In en, this message translates to:

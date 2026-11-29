@@ -988,6 +988,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get about_contributors => 'Участники';
 
   @override
+  String get nodakmesh_aboutDescription =>
+      'Приложение MeshCore для сообщества NodakMesh в Северной Дакоте и Миннесоте.';
+
+  @override
+  String get nodakmesh_website => 'Сайт';
+
+  @override
+  String get nodakmesh_basedOn =>
+      'На основе MeshCore Open от zjs81 и участников (лицензия MIT)';
+
+  @override
   String get settings_infoName => 'Имя';
 
   @override

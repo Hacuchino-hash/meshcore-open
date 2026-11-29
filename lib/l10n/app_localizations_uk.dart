@@ -985,6 +985,17 @@ class AppLocalizationsUk extends AppLocalizations {
   String get about_contributors => 'Учасники';
 
   @override
+  String get nodakmesh_aboutDescription =>
+      'Застосунок MeshCore для спільноти NodakMesh у Північній Дакоті та Міннесоті.';
+
+  @override
+  String get nodakmesh_website => 'Вебсайт';
+
+  @override
+  String get nodakmesh_basedOn =>
+      'На основі MeshCore Open від zjs81 і учасників (ліцензія MIT)';
+
+  @override
   String get settings_infoName => 'Ім\'я';
 
   @override

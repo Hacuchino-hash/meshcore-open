@@ -912,6 +912,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get about_contributors => '贡献者';
 
   @override
+  String get nodakmesh_aboutDescription =>
+      '为北达科他州和明尼苏达州 NodakMesh 社区打造的 MeshCore 应用。';
+
+  @override
+  String get nodakmesh_website => '网站';
+
+  @override
+  String get nodakmesh_basedOn => '基于 zjs81 及贡献者的 MeshCore Open（MIT 许可证）';
+
+  @override
   String get settings_infoName => '名称';
 
   @override

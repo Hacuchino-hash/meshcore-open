@@ -972,6 +972,17 @@ class AppLocalizationsSv extends AppLocalizations {
   String get about_contributors => 'Bidragsgivare';
 
   @override
+  String get nodakmesh_aboutDescription =>
+      'En MeshCore-app för NodakMesh-gemenskapen i North Dakota och Minnesota.';
+
+  @override
+  String get nodakmesh_website => 'Webbplats';
+
+  @override
+  String get nodakmesh_basedOn =>
+      'Baserad på MeshCore Open av zjs81 och bidragsgivare (MIT-licens)';
+
+  @override
   String get settings_infoName => 'Namn';
 
   @override

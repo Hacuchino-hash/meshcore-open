@@ -932,6 +932,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get about_contributors => '기여자';
 
   @override
+  String get nodakmesh_aboutDescription =>
+      '노스다코타와 미네소타의 NodakMesh 커뮤니티를 위한 MeshCore 앱입니다.';
+
+  @override
+  String get nodakmesh_website => '웹사이트';
+
+  @override
+  String get nodakmesh_basedOn =>
+      'zjs81 및 기여자들의 MeshCore Open을 기반으로 합니다(MIT 라이선스)';
+
+  @override
   String get settings_infoName => '이름';
 
   @override

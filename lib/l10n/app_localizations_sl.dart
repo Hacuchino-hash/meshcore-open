@@ -981,6 +981,17 @@ class AppLocalizationsSl extends AppLocalizations {
   String get about_contributors => 'Sodelavci';
 
   @override
+  String get nodakmesh_aboutDescription =>
+      'Aplikacija MeshCore za skupnost NodakMesh v Severni Dakoti in Minnesoti.';
+
+  @override
+  String get nodakmesh_website => 'Spletna stran';
+
+  @override
+  String get nodakmesh_basedOn =>
+      'Temelji na MeshCore Open avtorja zjs81 in sodelavcev (licenca MIT)';
+
+  @override
   String get settings_infoName => 'Ime';
 
   @override

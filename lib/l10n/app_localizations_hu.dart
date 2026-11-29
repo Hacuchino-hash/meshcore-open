@@ -981,6 +981,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get about_contributors => 'Közreműködők';
 
   @override
+  String get nodakmesh_aboutDescription =>
+      'MeshCore-alkalmazás az észak-dakotai és minnesotai NodakMesh közösség számára.';
+
+  @override
+  String get nodakmesh_website => 'Weboldal';
+
+  @override
+  String get nodakmesh_basedOn =>
+      'A MeshCore Open alapján, amelyet zjs81 és a közreműködők készítettek (MIT-licenc)';
+
+  @override
   String get settings_infoName => 'Név';
 
   @override

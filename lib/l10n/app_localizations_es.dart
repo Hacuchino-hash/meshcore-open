@@ -986,6 +986,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get about_contributors => 'Colaboradores';
 
   @override
+  String get nodakmesh_aboutDescription =>
+      'Una app de MeshCore para la comunidad NodakMesh de Dakota del Norte y Minnesota.';
+
+  @override
+  String get nodakmesh_website => 'Sitio web';
+
+  @override
+  String get nodakmesh_basedOn =>
+      'Basada en MeshCore Open de zjs81 y colaboradores (licencia MIT)';
+
+  @override
   String get settings_infoName => 'Nombre';
 
   @override

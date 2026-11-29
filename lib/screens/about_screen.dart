@@ -19,6 +19,8 @@ final Uri _contributorsUrl = Uri.https(
   'github.com',
   '/zjs81/meshcore-open/graphs/contributors',
 );
+final Uri _nodakMeshUrl = Uri.https('nodakmesh.org');
+final Uri _nodakMeshDiscordUrl = Uri.https('nodakmesh.org', '/discord');
 
 /// Version label for Settings and About.
 Future<String> loadAppVersionLabel() async {
@@ -94,9 +96,7 @@ class _AboutScreenState extends State<AboutScreen> {
                         children: [
                           Text(
                             l10n.appTitle,
-                            style: theme.textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: theme.textTheme.titleLarge,
                           ),
                           const SizedBox(height: 2),
                           Text(
@@ -108,11 +108,42 @@ class _AboutScreenState extends State<AboutScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            l10n.settings_aboutDescription,
+                            l10n.nodakmesh_aboutDescription,
                             style: theme.textTheme.bodyMedium,
                           ),
                         ],
                       ),
+                    ),
+                  ],
+                ),
+              ),
+              SectionHeader(l10n.appTitle),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    MeshNavTile(
+                      icon: Icons.public,
+                      title: l10n.nodakmesh_website,
+                      subtitle: 'nodakmesh.org',
+                      trailing: Icon(
+                        Icons.open_in_new,
+                        size: 24,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                      onTap: () => _open(_nodakMeshUrl),
+                    ),
+                    const Divider(height: 1, indent: 16),
+                    MeshNavTile(
+                      icon: Icons.forum_outlined,
+                      title: 'Discord',
+                      subtitle: 'nodakmesh.org/discord',
+                      trailing: Icon(
+                        Icons.open_in_new,
+                        size: 24,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                      onTap: () => _open(_nodakMeshDiscordUrl),
                     ),
                   ],
                 ),
@@ -163,6 +194,18 @@ class _AboutScreenState extends State<AboutScreen> {
                 padding: EdgeInsets.zero,
                 child: Column(
                   children: [
+                    MeshNavTile(
+                      icon: Icons.favorite_outline,
+                      title: l10n.nodakmesh_basedOn,
+                      subtitle: _sourceCodeHost,
+                      trailing: Icon(
+                        Icons.open_in_new,
+                        size: 24,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                      onTap: () => _open(_sourceCodeUrl),
+                    ),
+                    const Divider(height: 1, indent: 16),
                     MeshNavTile(
                       icon: Icons.people_outline,
                       title: l10n.about_contributors,
