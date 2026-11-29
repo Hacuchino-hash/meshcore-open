@@ -181,6 +181,10 @@ enum PrizmPauseReason {
   locationDenied,
   locationApproximate,
   locationServiceOff,
+
+  /// Everything is set but the observer is still starting (checking the
+  /// claim, reading location access).
+  starting,
   sharingOff,
   noFix,
   noFixLong,
