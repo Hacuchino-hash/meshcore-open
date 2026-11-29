@@ -34,6 +34,9 @@ import '../models/contact.dart';
 import '../l10n/contact_localization.dart';
 import '../models/message.dart';
 import '../services/app_settings_service.dart';
+import '../services/prizm/prizm_auth.dart';
+import '../services/prizm/prizm_availability.dart';
+import '../utils/open_link.dart';
 import '../services/chat_text_scale_service.dart';
 import '../services/path_history_service.dart';
 import '../services/translation_service.dart';
@@ -1182,6 +1185,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   void _showContactInfo(BuildContext context) {
     final connector = Provider.of<MeshCoreConnector>(context, listen: false);
     final contact = _resolveContact(connector);
+    final showPrizm = PrizmAvailability.visible(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -1216,6 +1220,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           ),
         ),
         actions: [
+          if (showPrizm)
+            TextButton(
+              onPressed: () =>
+                  openExternalLink(context, prizmNodeUrl(contact.publicKeyHex)),
+              child: Text(context.l10n.hub_viewOnPrizm),
+            ),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(context.l10n.common_close),

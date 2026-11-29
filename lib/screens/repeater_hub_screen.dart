@@ -10,6 +10,7 @@ import '../services/app_settings_service.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/radio_disconnected_banner.dart';
+import '../widgets/repeater_prizm_section.dart';
 import 'repeater_status_screen.dart';
 import 'repeater_cli_screen.dart';
 import 'repeater_settings_screen.dart';
@@ -175,6 +176,8 @@ class RepeaterHubScreen extends StatelessWidget {
                 ),
               ),
             ],
+
+            RepeaterPrizmSection(repeater: repeater, isAdmin: isAdmin),
 
             // ── Tools ──────────────────────────────────────────────────────
             SectionHeader(
