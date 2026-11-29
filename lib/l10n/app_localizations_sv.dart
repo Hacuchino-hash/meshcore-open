@@ -8250,4 +8250,480 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get messageUrlImageLoadFailed => 'Unable to load image';
+
+  @override
+  String get prizm_title => 'Prizm observer';
+
+  @override
+  String get prizm_settingsSubtitleOff => 'Map mesh coverage while you move';
+
+  @override
+  String prizm_settingsSubtitleUploading(int count) {
+    return 'Uploading. $count sent today.';
+  }
+
+  @override
+  String prizm_settingsSubtitlePaused(String reason) {
+    return 'Paused: $reason';
+  }
+
+  @override
+  String get prizm_introHeadline => 'Map the mesh while you move';
+
+  @override
+  String get prizm_introBody =>
+      'Your radio already hears every packet around you. Share what it hears, with your phone\'s position, and NodakMesh Prizm turns it into coverage and noise maps for North Dakota and Minnesota.';
+
+  @override
+  String get prizm_sharedTitle => 'What is shared';
+
+  @override
+  String get prizm_sharedPackets =>
+      'Each packet your radio hears, with its signal strength and where your phone was at that moment.';
+
+  @override
+  String get prizm_sharedPrivate =>
+      'Public traffic is sent whole. For direct messages, logins and private channels only the routing header is sent, never the content.';
+
+  @override
+  String get prizm_sharedHealth =>
+      'Every 5 minutes, your radio\'s noise floor, airtime and packet counters.';
+
+  @override
+  String get prizm_whoTitle => 'Who sees it';
+
+  @override
+  String get prizm_whoTrail =>
+      'Your own trail is visible only to you, when you sign in on mqtt.nodakmesh.org.';
+
+  @override
+  String get prizm_whoMap =>
+      'The coverage hex map built from everyone\'s data is public.';
+
+  @override
+  String get prizm_controlTitle => 'You stay in control';
+
+  @override
+  String get prizm_controlArea =>
+      'Nothing is uploaded outside North Dakota and Minnesota.';
+
+  @override
+  String get prizm_controlZones =>
+      'Privacy zones around home or work keep everything heard there on your phone.';
+
+  @override
+  String get prizm_controlPause =>
+      'One switch pauses uploads, and you can delete everything you uploaded.';
+
+  @override
+  String get prizm_signIn => 'Sign in with Discord';
+
+  @override
+  String get prizm_signInNote =>
+      'Uses your NodakMesh Discord sign-in. The app never sees your Discord password.';
+
+  @override
+  String get prizm_signInWaiting => 'Finish signing in in the browser…';
+
+  @override
+  String get prizm_signInCancel => 'Cancel';
+
+  @override
+  String get prizm_signInFailed => 'Sign-in didn\'t finish. Try again.';
+
+  @override
+  String get prizm_signInBrowserFailed => 'Couldn\'t open the browser.';
+
+  @override
+  String get prizm_sessionExpired =>
+      'Your sign-in expired. Sign in again to keep contributing.';
+
+  @override
+  String get prizm_statusUploading => 'Uploading';
+
+  @override
+  String get prizm_statusPaused => 'Paused';
+
+  @override
+  String get prizm_statusOff => 'Off';
+
+  @override
+  String get prizm_statusUploadingDetail =>
+      'Everything your radio hears is being shared.';
+
+  @override
+  String get prizm_signedInAs => 'Signed in as';
+
+  @override
+  String get prizm_node => 'Node';
+
+  @override
+  String get prizm_broker => 'Prizm connection';
+
+  @override
+  String get prizm_gps => 'GPS';
+
+  @override
+  String get prizm_lastUpload => 'Last upload';
+
+  @override
+  String get prizm_never => 'Not yet';
+
+  @override
+  String get prizm_brokerConnected => 'Connected';
+
+  @override
+  String get prizm_brokerConnecting => 'Connecting…';
+
+  @override
+  String get prizm_brokerOffline => 'Offline, will retry';
+
+  @override
+  String get prizm_brokerRefused => 'Login refused, retrying in 5 minutes';
+
+  @override
+  String get prizm_brokerIdle => 'Not connected';
+
+  @override
+  String prizm_gpsFix(int accuracy, String age) {
+    return '±$accuracy m, $age';
+  }
+
+  @override
+  String get prizm_gpsWaiting => 'Waiting for a fix';
+
+  @override
+  String get prizm_gpsOff => 'Not in use';
+
+  @override
+  String get prizm_statSent => 'Sent today';
+
+  @override
+  String get prizm_statQueued => 'Waiting';
+
+  @override
+  String get prizm_statHeard => 'Heard today';
+
+  @override
+  String get prizm_statDirect => 'Heard directly';
+
+  @override
+  String get prizm_nodeClaimed => 'Claimed';
+
+  @override
+  String get prizm_nodeNotClaimed => 'Not claimed';
+
+  @override
+  String get prizm_nodeChecking => 'Checking…';
+
+  @override
+  String get prizm_noRadio => 'No radio connected';
+
+  @override
+  String get prizm_reasonNotSignedIn => 'not signed in';
+
+  @override
+  String get prizm_reasonNoRadio => 'no radio connected';
+
+  @override
+  String get prizm_reasonNotClaimed => 'this radio isn\'t claimed yet';
+
+  @override
+  String get prizm_reasonLocationDenied => 'location permission is off';
+
+  @override
+  String get prizm_reasonLocationApproximate =>
+      'only approximate location is allowed';
+
+  @override
+  String get prizm_reasonLocationServiceOff => 'the phone\'s location is off';
+
+  @override
+  String get prizm_reasonStarting => 'getting ready';
+
+  @override
+  String get prizm_reasonSharingOff => 'sharing is off';
+
+  @override
+  String get prizm_reasonNoFix => 'waiting for a GPS fix';
+
+  @override
+  String get prizm_reasonNoFixLong => 'no GPS fix for 10 minutes';
+
+  @override
+  String get prizm_reasonPoorFix => 'the GPS fix isn\'t accurate enough yet';
+
+  @override
+  String get prizm_reasonOutsideArea => 'outside North Dakota and Minnesota';
+
+  @override
+  String get prizm_reasonPrivacyZone => 'inside a privacy zone';
+
+  @override
+  String get prizm_actionAllowLocation => 'Allow location';
+
+  @override
+  String get prizm_actionOpenSettings => 'Open settings';
+
+  @override
+  String get prizm_actionClaim => 'Claim this radio';
+
+  @override
+  String get prizm_sectionSharing => 'Sharing';
+
+  @override
+  String get prizm_shareLocation => 'Share my location';
+
+  @override
+  String get prizm_shareLocationOn =>
+      'Uploads run while a claimed radio is connected, also with the screen off.';
+
+  @override
+  String get prizm_shareLocationOff => 'Uploads are paused.';
+
+  @override
+  String get prizm_locationDialogTitle => 'Prizm needs your precise location';
+
+  @override
+  String get prizm_locationDialogBody =>
+      'Each packet is tagged with where your phone heard it. Location is read only while your radio is connected and sharing is on, including with the screen off; the radio notification stays up while it does. Approximate location isn\'t enough: the map needs a fix within 50 m.';
+
+  @override
+  String get prizm_locationDialogContinue => 'Continue';
+
+  @override
+  String get prizm_sectionNode => 'Your radio';
+
+  @override
+  String get prizm_claimExplain =>
+      'Claiming proves this radio is yours: Prizm sends a short message and the radio signs it with its own key. Only a claimed radio can upload.';
+
+  @override
+  String get prizm_connectToClaim =>
+      'Connect your radio to claim it and start sharing.';
+
+  @override
+  String get prizm_nodeTypeTitle => 'What kind of node is this?';
+
+  @override
+  String get prizm_nodeType => 'Node type';
+
+  @override
+  String get prizm_nodeType_handheld => 'Handheld';
+
+  @override
+  String get prizm_nodeType_handheldHint => 'Carried with you';
+
+  @override
+  String get prizm_nodeType_vehicle => 'Vehicle';
+
+  @override
+  String get prizm_nodeType_vehicleHint => 'Mounted in a car or truck';
+
+  @override
+  String get prizm_nodeType_home => 'Home';
+
+  @override
+  String get prizm_nodeType_homeHint => 'Stays at a house or building';
+
+  @override
+  String get prizm_nodeType_portable => 'Portable';
+
+  @override
+  String get prizm_nodeType_portableHint => 'Set up at different places';
+
+  @override
+  String get prizm_claiming => 'Asking your radio to sign…';
+
+  @override
+  String get prizm_claimDone =>
+      'Radio claimed. Sharing starts when you have a GPS fix.';
+
+  @override
+  String get prizm_claimExpired => 'The claim took too long. Try again.';
+
+  @override
+  String get prizm_claimSigningFailed =>
+      'Your radio couldn\'t sign. Check the connection and try again.';
+
+  @override
+  String get prizm_claimFailed => 'Couldn\'t claim the radio. Try again.';
+
+  @override
+  String prizm_claimRejected(String message) {
+    return 'Prizm refused the claim: $message';
+  }
+
+  @override
+  String get prizm_takeOverTitle => 'Radio claimed by someone else';
+
+  @override
+  String prizm_takeOverBody(String owner) {
+    return '$owner has claimed this radio. If it is yours now, take it over: their uploads from it stop.';
+  }
+
+  @override
+  String get prizm_takeOverSomeone => 'Another user';
+
+  @override
+  String get prizm_takeOver => 'Take over';
+
+  @override
+  String get prizm_nodeTypeSaveFailed =>
+      'Couldn\'t update the node type on Prizm.';
+
+  @override
+  String get prizm_stopClaiming => 'Stop claiming this radio';
+
+  @override
+  String get prizm_stopClaimingSubtitle =>
+      'Uploads from it stop. What it already sent stays until you delete it.';
+
+  @override
+  String get prizm_stopClaimingTitle => 'Stop claiming this radio?';
+
+  @override
+  String get prizm_stopClaimingBody =>
+      'Prizm stops accepting data from it. Data it already sent stays until you delete your data.';
+
+  @override
+  String get prizm_stopClaimingConfirm => 'Stop claiming';
+
+  @override
+  String get prizm_stopClaimingFailed => 'Couldn\'t stop claiming. Try again.';
+
+  @override
+  String get prizm_sectionPrivacy => 'Privacy';
+
+  @override
+  String get prizm_privacyZones => 'Privacy zones';
+
+  @override
+  String prizm_privacyZonesSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zones',
+      one: '1 zone',
+      zero: 'None yet. Add one around home or work.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prizm_channels => 'Channels shared in full';
+
+  @override
+  String get prizm_channelsSubtitle =>
+      'Public and #hashtag channels. Others send only routing headers.';
+
+  @override
+  String get prizm_sectionData => 'Your data';
+
+  @override
+  String get prizm_myCoverage => 'My coverage';
+
+  @override
+  String get prizm_myCoverageSubtitle =>
+      'Your own trail on mqtt.nodakmesh.org (sign in there with Discord)';
+
+  @override
+  String get prizm_coverageMap => 'Public coverage map';
+
+  @override
+  String get prizm_deleteData => 'Delete my uploaded data';
+
+  @override
+  String get prizm_deleteDataSubtitle =>
+      'Everything your claimed radios sent to Prizm';
+
+  @override
+  String get prizm_deleteDataTitle => 'Delete your Prizm data?';
+
+  @override
+  String get prizm_deleteDataBody =>
+      'Prizm deletes every packet, position and health sample your claimed radios uploaded. This can\'t be undone. Your claims and sign-in stay.';
+
+  @override
+  String get prizm_deleteDataConfirm => 'Delete';
+
+  @override
+  String get prizm_deleteDataDone =>
+      'Deletion queued. Prizm removes it within a minute.';
+
+  @override
+  String get prizm_deleteDataFailed => 'Couldn\'t delete your data. Try again.';
+
+  @override
+  String get prizm_sectionAccount => 'Account';
+
+  @override
+  String get prizm_signOut => 'Sign out';
+
+  @override
+  String get prizm_signOutSubtitle =>
+      'Uploads stop. Your claims and data stay on Prizm.';
+
+  @override
+  String get prizm_zonesTitle => 'Privacy zones';
+
+  @override
+  String get prizm_zonesExplain =>
+      'Nothing your radio hears inside a zone is uploaded: not the packet, not your position. A fix whose accuracy circle touches a zone counts as inside.';
+
+  @override
+  String get prizm_zonesEmpty => 'No privacy zones';
+
+  @override
+  String get prizm_zonesEmptyHint =>
+      'Add one around places you don\'t want on your trail.';
+
+  @override
+  String get prizm_zoneAdd => 'Add zone';
+
+  @override
+  String get prizm_zoneAddHere => 'Use my current location';
+
+  @override
+  String get prizm_zoneAddMap => 'Pick on the map';
+
+  @override
+  String get prizm_zoneName => 'Name';
+
+  @override
+  String get prizm_zoneNameHint => 'Home';
+
+  @override
+  String get prizm_zoneRadius => 'Radius';
+
+  @override
+  String prizm_zoneRadiusValue(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String get prizm_zoneSave => 'Save';
+
+  @override
+  String get prizm_zoneDelete => 'Delete zone';
+
+  @override
+  String get prizm_zoneUnnamed => 'Unnamed zone';
+
+  @override
+  String get prizm_zoneNoFix =>
+      'No location yet. Pick the spot on the map instead.';
+
+  @override
+  String get prizm_channelsTitle => 'Shared channels';
+
+  @override
+  String get prizm_channelsExplain =>
+      'Traffic on these public channels is uploaded whole, so the map can tell what was heard. Switch one off to send only its routing header. Private channels and direct messages never send content.';
+
+  @override
+  String get prizm_indicatorUploading => 'Prizm observer: uploading';
+
+  @override
+  String get prizm_indicatorPaused => 'Prizm observer: paused';
 }

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
 import 'connect_sheet.dart';
+import 'prizm_observer_status.dart';
 import 'radio_stats_entry.dart';
 import 'snr_indicator.dart';
 
@@ -85,6 +86,7 @@ class AppBarTitle extends StatelessWidget {
                   if (showSnr) SNRIndicator(connector: connector),
                   if (connector.supportsCompanionRadioStats)
                     const RadioStatsIconButton(compact: true),
+                  if (showSnr) const PrizmObserverIndicator(),
                 ],
               ),
             if (showConnect) const SizedBox(width: 6),

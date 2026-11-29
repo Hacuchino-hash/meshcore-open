@@ -13821,6 +13821,852 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load image'**
   String get messageUrlImageLoadFailed;
+
+  /// No description provided for @prizm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm observer'**
+  String get prizm_title;
+
+  /// No description provided for @prizm_settingsSubtitleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Map mesh coverage while you move'**
+  String get prizm_settingsSubtitleOff;
+
+  /// No description provided for @prizm_settingsSubtitleUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading. {count} sent today.'**
+  String prizm_settingsSubtitleUploading(int count);
+
+  /// No description provided for @prizm_settingsSubtitlePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: {reason}'**
+  String prizm_settingsSubtitlePaused(String reason);
+
+  /// No description provided for @prizm_introHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Map the mesh while you move'**
+  String get prizm_introHeadline;
+
+  /// No description provided for @prizm_introBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your radio already hears every packet around you. Share what it hears, with your phone\'s position, and NodakMesh Prizm turns it into coverage and noise maps for North Dakota and Minnesota.'**
+  String get prizm_introBody;
+
+  /// No description provided for @prizm_sharedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is shared'**
+  String get prizm_sharedTitle;
+
+  /// No description provided for @prizm_sharedPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Each packet your radio hears, with its signal strength and where your phone was at that moment.'**
+  String get prizm_sharedPackets;
+
+  /// No description provided for @prizm_sharedPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Public traffic is sent whole. For direct messages, logins and private channels only the routing header is sent, never the content.'**
+  String get prizm_sharedPrivate;
+
+  /// No description provided for @prizm_sharedHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 5 minutes, your radio\'s noise floor, airtime and packet counters.'**
+  String get prizm_sharedHealth;
+
+  /// No description provided for @prizm_whoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees it'**
+  String get prizm_whoTitle;
+
+  /// No description provided for @prizm_whoTrail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own trail is visible only to you, when you sign in on mqtt.nodakmesh.org.'**
+  String get prizm_whoTrail;
+
+  /// No description provided for @prizm_whoMap.
+  ///
+  /// In en, this message translates to:
+  /// **'The coverage hex map built from everyone\'s data is public.'**
+  String get prizm_whoMap;
+
+  /// No description provided for @prizm_controlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You stay in control'**
+  String get prizm_controlTitle;
+
+  /// No description provided for @prizm_controlArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is uploaded outside North Dakota and Minnesota.'**
+  String get prizm_controlArea;
+
+  /// No description provided for @prizm_controlZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy zones around home or work keep everything heard there on your phone.'**
+  String get prizm_controlZones;
+
+  /// No description provided for @prizm_controlPause.
+  ///
+  /// In en, this message translates to:
+  /// **'One switch pauses uploads, and you can delete everything you uploaded.'**
+  String get prizm_controlPause;
+
+  /// No description provided for @prizm_signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Discord'**
+  String get prizm_signIn;
+
+  /// No description provided for @prizm_signInNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses your NodakMesh Discord sign-in. The app never sees your Discord password.'**
+  String get prizm_signInNote;
+
+  /// No description provided for @prizm_signInWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish signing in in the browser…'**
+  String get prizm_signInWaiting;
+
+  /// No description provided for @prizm_signInCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get prizm_signInCancel;
+
+  /// No description provided for @prizm_signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in didn\'t finish. Try again.'**
+  String get prizm_signInFailed;
+
+  /// No description provided for @prizm_signInBrowserFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the browser.'**
+  String get prizm_signInBrowserFailed;
+
+  /// No description provided for @prizm_sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in expired. Sign in again to keep contributing.'**
+  String get prizm_sessionExpired;
+
+  /// No description provided for @prizm_statusUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading'**
+  String get prizm_statusUploading;
+
+  /// No description provided for @prizm_statusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get prizm_statusPaused;
+
+  /// No description provided for @prizm_statusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get prizm_statusOff;
+
+  /// No description provided for @prizm_statusUploadingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything your radio hears is being shared.'**
+  String get prizm_statusUploadingDetail;
+
+  /// No description provided for @prizm_signedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as'**
+  String get prizm_signedInAs;
+
+  /// No description provided for @prizm_node.
+  ///
+  /// In en, this message translates to:
+  /// **'Node'**
+  String get prizm_node;
+
+  /// No description provided for @prizm_broker.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm connection'**
+  String get prizm_broker;
+
+  /// No description provided for @prizm_gps.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS'**
+  String get prizm_gps;
+
+  /// No description provided for @prizm_lastUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Last upload'**
+  String get prizm_lastUpload;
+
+  /// No description provided for @prizm_never.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get prizm_never;
+
+  /// No description provided for @prizm_brokerConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get prizm_brokerConnected;
+
+  /// No description provided for @prizm_brokerConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get prizm_brokerConnecting;
+
+  /// No description provided for @prizm_brokerOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline, will retry'**
+  String get prizm_brokerOffline;
+
+  /// No description provided for @prizm_brokerRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Login refused, retrying in 5 minutes'**
+  String get prizm_brokerRefused;
+
+  /// No description provided for @prizm_brokerIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get prizm_brokerIdle;
+
+  /// No description provided for @prizm_gpsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'±{accuracy} m, {age}'**
+  String prizm_gpsFix(int accuracy, String age);
+
+  /// No description provided for @prizm_gpsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a fix'**
+  String get prizm_gpsWaiting;
+
+  /// No description provided for @prizm_gpsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in use'**
+  String get prizm_gpsOff;
+
+  /// No description provided for @prizm_statSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent today'**
+  String get prizm_statSent;
+
+  /// No description provided for @prizm_statQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get prizm_statQueued;
+
+  /// No description provided for @prizm_statHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard today'**
+  String get prizm_statHeard;
+
+  /// No description provided for @prizm_statDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard directly'**
+  String get prizm_statDirect;
+
+  /// No description provided for @prizm_nodeClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get prizm_nodeClaimed;
+
+  /// No description provided for @prizm_nodeNotClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not claimed'**
+  String get prizm_nodeNotClaimed;
+
+  /// No description provided for @prizm_nodeChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get prizm_nodeChecking;
+
+  /// No description provided for @prizm_noRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'No radio connected'**
+  String get prizm_noRadio;
+
+  /// No description provided for @prizm_reasonNotSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'not signed in'**
+  String get prizm_reasonNotSignedIn;
+
+  /// No description provided for @prizm_reasonNoRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'no radio connected'**
+  String get prizm_reasonNoRadio;
+
+  /// No description provided for @prizm_reasonNotClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'this radio isn\'t claimed yet'**
+  String get prizm_reasonNotClaimed;
+
+  /// No description provided for @prizm_reasonLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'location permission is off'**
+  String get prizm_reasonLocationDenied;
+
+  /// No description provided for @prizm_reasonLocationApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'only approximate location is allowed'**
+  String get prizm_reasonLocationApproximate;
+
+  /// No description provided for @prizm_reasonLocationServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'the phone\'s location is off'**
+  String get prizm_reasonLocationServiceOff;
+
+  /// No description provided for @prizm_reasonStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'getting ready'**
+  String get prizm_reasonStarting;
+
+  /// No description provided for @prizm_reasonSharingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'sharing is off'**
+  String get prizm_reasonSharingOff;
+
+  /// No description provided for @prizm_reasonNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting for a GPS fix'**
+  String get prizm_reasonNoFix;
+
+  /// No description provided for @prizm_reasonNoFixLong.
+  ///
+  /// In en, this message translates to:
+  /// **'no GPS fix for 10 minutes'**
+  String get prizm_reasonNoFixLong;
+
+  /// No description provided for @prizm_reasonPoorFix.
+  ///
+  /// In en, this message translates to:
+  /// **'the GPS fix isn\'t accurate enough yet'**
+  String get prizm_reasonPoorFix;
+
+  /// No description provided for @prizm_reasonOutsideArea.
+  ///
+  /// In en, this message translates to:
+  /// **'outside North Dakota and Minnesota'**
+  String get prizm_reasonOutsideArea;
+
+  /// No description provided for @prizm_reasonPrivacyZone.
+  ///
+  /// In en, this message translates to:
+  /// **'inside a privacy zone'**
+  String get prizm_reasonPrivacyZone;
+
+  /// No description provided for @prizm_actionAllowLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get prizm_actionAllowLocation;
+
+  /// No description provided for @prizm_actionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get prizm_actionOpenSettings;
+
+  /// No description provided for @prizm_actionClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim this radio'**
+  String get prizm_actionClaim;
+
+  /// No description provided for @prizm_sectionSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing'**
+  String get prizm_sectionSharing;
+
+  /// No description provided for @prizm_shareLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get prizm_shareLocation;
+
+  /// No description provided for @prizm_shareLocationOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads run while a claimed radio is connected, also with the screen off.'**
+  String get prizm_shareLocationOn;
+
+  /// No description provided for @prizm_shareLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads are paused.'**
+  String get prizm_shareLocationOff;
+
+  /// No description provided for @prizm_locationDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm needs your precise location'**
+  String get prizm_locationDialogTitle;
+
+  /// No description provided for @prizm_locationDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each packet is tagged with where your phone heard it. Location is read only while your radio is connected and sharing is on, including with the screen off; the radio notification stays up while it does. Approximate location isn\'t enough: the map needs a fix within 50 m.'**
+  String get prizm_locationDialogBody;
+
+  /// No description provided for @prizm_locationDialogContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get prizm_locationDialogContinue;
+
+  /// No description provided for @prizm_sectionNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your radio'**
+  String get prizm_sectionNode;
+
+  /// No description provided for @prizm_claimExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Claiming proves this radio is yours: Prizm sends a short message and the radio signs it with its own key. Only a claimed radio can upload.'**
+  String get prizm_claimExplain;
+
+  /// No description provided for @prizm_connectToClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your radio to claim it and start sharing.'**
+  String get prizm_connectToClaim;
+
+  /// No description provided for @prizm_nodeTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of node is this?'**
+  String get prizm_nodeTypeTitle;
+
+  /// No description provided for @prizm_nodeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Node type'**
+  String get prizm_nodeType;
+
+  /// No description provided for @prizm_nodeType_handheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Handheld'**
+  String get prizm_nodeType_handheld;
+
+  /// No description provided for @prizm_nodeType_handheldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Carried with you'**
+  String get prizm_nodeType_handheldHint;
+
+  /// No description provided for @prizm_nodeType_vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get prizm_nodeType_vehicle;
+
+  /// No description provided for @prizm_nodeType_vehicleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mounted in a car or truck'**
+  String get prizm_nodeType_vehicleHint;
+
+  /// No description provided for @prizm_nodeType_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get prizm_nodeType_home;
+
+  /// No description provided for @prizm_nodeType_homeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays at a house or building'**
+  String get prizm_nodeType_homeHint;
+
+  /// No description provided for @prizm_nodeType_portable.
+  ///
+  /// In en, this message translates to:
+  /// **'Portable'**
+  String get prizm_nodeType_portable;
+
+  /// No description provided for @prizm_nodeType_portableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up at different places'**
+  String get prizm_nodeType_portableHint;
+
+  /// No description provided for @prizm_claiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking your radio to sign…'**
+  String get prizm_claiming;
+
+  /// No description provided for @prizm_claimDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio claimed. Sharing starts when you have a GPS fix.'**
+  String get prizm_claimDone;
+
+  /// No description provided for @prizm_claimExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The claim took too long. Try again.'**
+  String get prizm_claimExpired;
+
+  /// No description provided for @prizm_claimSigningFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your radio couldn\'t sign. Check the connection and try again.'**
+  String get prizm_claimSigningFailed;
+
+  /// No description provided for @prizm_claimFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t claim the radio. Try again.'**
+  String get prizm_claimFailed;
+
+  /// No description provided for @prizm_claimRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm refused the claim: {message}'**
+  String prizm_claimRejected(String message);
+
+  /// No description provided for @prizm_takeOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio claimed by someone else'**
+  String get prizm_takeOverTitle;
+
+  /// No description provided for @prizm_takeOverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner} has claimed this radio. If it is yours now, take it over: their uploads from it stop.'**
+  String prizm_takeOverBody(String owner);
+
+  /// No description provided for @prizm_takeOverSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'Another user'**
+  String get prizm_takeOverSomeone;
+
+  /// No description provided for @prizm_takeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Take over'**
+  String get prizm_takeOver;
+
+  /// No description provided for @prizm_nodeTypeSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the node type on Prizm.'**
+  String get prizm_nodeTypeSaveFailed;
+
+  /// No description provided for @prizm_stopClaiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop claiming this radio'**
+  String get prizm_stopClaiming;
+
+  /// No description provided for @prizm_stopClaimingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads from it stop. What it already sent stays until you delete it.'**
+  String get prizm_stopClaimingSubtitle;
+
+  /// No description provided for @prizm_stopClaimingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop claiming this radio?'**
+  String get prizm_stopClaimingTitle;
+
+  /// No description provided for @prizm_stopClaimingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm stops accepting data from it. Data it already sent stays until you delete your data.'**
+  String get prizm_stopClaimingBody;
+
+  /// No description provided for @prizm_stopClaimingConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop claiming'**
+  String get prizm_stopClaimingConfirm;
+
+  /// No description provided for @prizm_stopClaimingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t stop claiming. Try again.'**
+  String get prizm_stopClaimingFailed;
+
+  /// No description provided for @prizm_sectionPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get prizm_sectionPrivacy;
+
+  /// No description provided for @prizm_privacyZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy zones'**
+  String get prizm_privacyZones;
+
+  /// No description provided for @prizm_privacyZonesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None yet. Add one around home or work.} =1{1 zone} other{{count} zones}}'**
+  String prizm_privacyZonesSubtitle(int count);
+
+  /// No description provided for @prizm_channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels shared in full'**
+  String get prizm_channels;
+
+  /// No description provided for @prizm_channelsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public and #hashtag channels. Others send only routing headers.'**
+  String get prizm_channelsSubtitle;
+
+  /// No description provided for @prizm_sectionData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get prizm_sectionData;
+
+  /// No description provided for @prizm_myCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'My coverage'**
+  String get prizm_myCoverage;
+
+  /// No description provided for @prizm_myCoverageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own trail on mqtt.nodakmesh.org (sign in there with Discord)'**
+  String get prizm_myCoverageSubtitle;
+
+  /// No description provided for @prizm_coverageMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Public coverage map'**
+  String get prizm_coverageMap;
+
+  /// No description provided for @prizm_deleteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my uploaded data'**
+  String get prizm_deleteData;
+
+  /// No description provided for @prizm_deleteDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything your claimed radios sent to Prizm'**
+  String get prizm_deleteDataSubtitle;
+
+  /// No description provided for @prizm_deleteDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your Prizm data?'**
+  String get prizm_deleteDataTitle;
+
+  /// No description provided for @prizm_deleteDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm deletes every packet, position and health sample your claimed radios uploaded. This can\'t be undone. Your claims and sign-in stay.'**
+  String get prizm_deleteDataBody;
+
+  /// No description provided for @prizm_deleteDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get prizm_deleteDataConfirm;
+
+  /// No description provided for @prizm_deleteDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion queued. Prizm removes it within a minute.'**
+  String get prizm_deleteDataDone;
+
+  /// No description provided for @prizm_deleteDataFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete your data. Try again.'**
+  String get prizm_deleteDataFailed;
+
+  /// No description provided for @prizm_sectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get prizm_sectionAccount;
+
+  /// No description provided for @prizm_signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get prizm_signOut;
+
+  /// No description provided for @prizm_signOutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads stop. Your claims and data stay on Prizm.'**
+  String get prizm_signOutSubtitle;
+
+  /// No description provided for @prizm_zonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy zones'**
+  String get prizm_zonesTitle;
+
+  /// No description provided for @prizm_zonesExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing your radio hears inside a zone is uploaded: not the packet, not your position. A fix whose accuracy circle touches a zone counts as inside.'**
+  String get prizm_zonesExplain;
+
+  /// No description provided for @prizm_zonesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No privacy zones'**
+  String get prizm_zonesEmpty;
+
+  /// No description provided for @prizm_zonesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one around places you don\'t want on your trail.'**
+  String get prizm_zonesEmptyHint;
+
+  /// No description provided for @prizm_zoneAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add zone'**
+  String get prizm_zoneAdd;
+
+  /// No description provided for @prizm_zoneAddHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get prizm_zoneAddHere;
+
+  /// No description provided for @prizm_zoneAddMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on the map'**
+  String get prizm_zoneAddMap;
+
+  /// No description provided for @prizm_zoneName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get prizm_zoneName;
+
+  /// No description provided for @prizm_zoneNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get prizm_zoneNameHint;
+
+  /// No description provided for @prizm_zoneRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Radius'**
+  String get prizm_zoneRadius;
+
+  /// No description provided for @prizm_zoneRadiusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m'**
+  String prizm_zoneRadiusValue(int meters);
+
+  /// No description provided for @prizm_zoneSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get prizm_zoneSave;
+
+  /// No description provided for @prizm_zoneDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete zone'**
+  String get prizm_zoneDelete;
+
+  /// No description provided for @prizm_zoneUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed zone'**
+  String get prizm_zoneUnnamed;
+
+  /// No description provided for @prizm_zoneNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'No location yet. Pick the spot on the map instead.'**
+  String get prizm_zoneNoFix;
+
+  /// No description provided for @prizm_channelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared channels'**
+  String get prizm_channelsTitle;
+
+  /// No description provided for @prizm_channelsExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic on these public channels is uploaded whole, so the map can tell what was heard. Switch one off to send only its routing header. Private channels and direct messages never send content.'**
+  String get prizm_channelsExplain;
+
+  /// No description provided for @prizm_indicatorUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm observer: uploading'**
+  String get prizm_indicatorUploading;
+
+  /// No description provided for @prizm_indicatorPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm observer: paused'**
+  String get prizm_indicatorPaused;
 }
 
 class _AppLocalizationsDelegate

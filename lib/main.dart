@@ -31,6 +31,7 @@ import 'services/message_retry_service.dart';
 import 'services/path_history_service.dart';
 import 'services/app_settings_service.dart';
 import 'services/network_map/network_map_upload_service.dart';
+import 'services/prizm/prizm_observer_service.dart';
 import 'services/notification_navigator.dart';
 import 'services/notification_service.dart';
 import 'services/ble_debug_log_service.dart';
@@ -211,6 +212,14 @@ void main() async {
   final chessService = ChessService(
     link: ConnectorChessLink(connector, settings: appSettingsService),
   );
+  final prizmObserverService = PrizmObserverService(
+    connector: connector,
+    backgroundService: backgroundService,
+  );
+  backgroundService.setLocationProvider(
+    () => prizmObserverService.wantsLocationService,
+  );
+  unawaited(prizmObserverService.load());
 
   await connector.restoreLastRadio();
 
@@ -235,6 +244,7 @@ void main() async {
       chessService: chessService,
       chatBackgroundService: chatBackgroundService,
       messageFilterService: messageFilterService,
+      prizmObserverService: prizmObserverService,
     ),
   );
 }
@@ -383,6 +393,7 @@ class MeshCoreApp extends StatefulWidget {
   final ChessService chessService;
   final ChatBackgroundService chatBackgroundService;
   final MessageFilterService messageFilterService;
+  final PrizmObserverService prizmObserverService;
 
   const MeshCoreApp({
     super.key,
@@ -405,6 +416,7 @@ class MeshCoreApp extends StatefulWidget {
     required this.chessService,
     required this.chatBackgroundService,
     required this.messageFilterService,
+    required this.prizmObserverService,
   });
 
   @override
@@ -517,6 +529,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.chessService),
         ChangeNotifierProvider.value(value: widget.chatBackgroundService),
         ChangeNotifierProvider.value(value: widget.messageFilterService),
+        ChangeNotifierProvider.value(value: widget.prizmObserverService),
       ],
       child: Consumer<AppSettingsService>(
         builder: (context, settingsService, child) {
