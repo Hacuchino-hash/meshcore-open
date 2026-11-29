@@ -11,6 +11,7 @@ import '../services/linux_ble_error_classifier.dart';
 import '../utils/app_logger.dart';
 import '../widgets/device_tile.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/section_road_grid.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/settings_reveal.dart';
 import '../helpers/snack_bar_builder.dart';
@@ -196,16 +197,18 @@ class _ScannerScreenState extends State<ScannerScreen> {
     if (connector.scanResults.isEmpty) {
       final isBluetoothOff = _bluetoothState == BluetoothAdapterState.off;
       final isScanning = connector.state == MeshCoreConnectionState.scanning;
-      return EmptyState(
-        icon: isBluetoothOff ? Icons.bluetooth_disabled : Icons.bluetooth,
-        title: isBluetoothOff
-            ? context.l10n.scanner_bluetoothOff
-            : isScanning
-            ? context.l10n.scanner_searchingDevices
-            : context.l10n.scanner_tapToScan,
-        subtitle: isBluetoothOff
-            ? context.l10n.scanner_bluetoothOffMessage
-            : null,
+      return SectionRoadGrid(
+        child: EmptyState(
+          icon: isBluetoothOff ? Icons.bluetooth_disabled : Icons.bluetooth,
+          title: isBluetoothOff
+              ? context.l10n.scanner_bluetoothOff
+              : isScanning
+              ? context.l10n.scanner_searchingDevices
+              : context.l10n.scanner_tapToScan,
+          subtitle: isBluetoothOff
+              ? context.l10n.scanner_bluetoothOffMessage
+              : null,
+        ),
       );
     }
 

@@ -1967,7 +1967,13 @@ class _MessageBubble extends StatelessWidget {
                                 style: MeshTheme.mono(
                                   fontSize: 13 * textScale,
                                   fontWeight: FontWeight.w700,
-                                  color: senderNameColor(senderName),
+                                  color: readableAccent(
+                                    senderNameColor(senderName),
+                                    MessageBubbleColors.of(
+                                      context,
+                                      isOutgoing: false,
+                                    ).background,
+                                  ),
                                 ),
                               ),
                             ),
