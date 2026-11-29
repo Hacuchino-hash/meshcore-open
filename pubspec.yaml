@@ -95,6 +95,8 @@ dependencies:
   base32: ^2.2.0
   chess: ^0.8.1
   chess_vectors_flutter: ^1.1.0
+  # Prizm mobile observer (lib/services/prizm/): MQTT over a WebSocket.
+  web_socket_channel: ^3.0.3
 
 hooks:
   user_defines:
@@ -119,6 +121,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
+  web_socket: ^1.0.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
