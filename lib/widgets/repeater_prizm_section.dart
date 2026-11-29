@@ -27,7 +27,7 @@ import 'repeater_claim_sheet.dart';
 /// left changed by an interrupted claim, and keeps the Prizm profile's
 /// hardware current when the user maintains it. "Claim on Prizm" runs the
 /// mesh-proof claim, only when tapped.
-class RepeaterPrizmSection extends StatefulWidget {
+class RepeaterPrizmSection extends StatelessWidget {
   final Contact repeater;
   final bool isAdmin;
 
@@ -38,12 +38,29 @@ class RepeaterPrizmSection extends StatefulWidget {
   });
 
   @override
-  State<RepeaterPrizmSection> createState() => _RepeaterPrizmSectionState();
+  Widget build(BuildContext context) {
+    // Trees without the hub (tests of other screens) show nothing.
+    if (NodakMeshHubService.maybeWatch(context) == null ||
+        PrizmObserverService.maybeWatch(context) == null) {
+      return const SizedBox.shrink();
+    }
+    return _Section(repeater: repeater, isAdmin: isAdmin);
+  }
+}
+
+class _Section extends StatefulWidget {
+  final Contact repeater;
+  final bool isAdmin;
+
+  const _Section({required this.repeater, required this.isAdmin});
+
+  @override
+  State<_Section> createState() => _RepeaterPrizmSectionState();
 }
 
 enum _ProfileState { idle, loading, loaded, failed }
 
-class _RepeaterPrizmSectionState extends State<RepeaterPrizmSection> {
+class _RepeaterPrizmSectionState extends State<_Section> {
   RepeaterCliSession? _cli;
   bool _detecting = false;
   bool _restoring = false;
@@ -121,7 +138,7 @@ class _RepeaterPrizmSectionState extends State<RepeaterPrizmSection> {
     }
   }
 
-  bool get _prizmShown => PrizmAvailability.visible(context);
+  bool get _prizmShown => PrizmAvailability.visible(context, listen: false);
 
   Future<void> _loadProfile({required bool autoShare}) async {
     final prizm = context.read<PrizmObserverService>();

@@ -280,7 +280,7 @@ void showNodeInfoSheet(
                     ),
                     const SizedBox(height: 16),
                     ...actions,
-                    if (PrizmAvailability.visible(context))
+                    if (PrizmAvailability.visible(sheetContext))
                       OutlinedButton.icon(
                         onPressed: () => openExternalLink(
                           context,

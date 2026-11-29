@@ -78,8 +78,16 @@ class PrizmAvailability extends ChangeNotifier {
 
   /// The one gate for Prizm UI. [account]: the observer and its account
   /// screens, which a signed-in user keeps outside the region.
-  static bool visible(BuildContext context, {bool account = false}) {
-    final availability = maybeWatch(context);
+  /// Pass `listen: false` from event handlers.
+  static bool visible(
+    BuildContext context, {
+    bool account = false,
+    bool listen = true,
+  }) {
+    final availability = Provider.of<PrizmAvailability?>(
+      context,
+      listen: listen,
+    );
     if (availability == null) return true;
     return account ? availability.showAccount : availability.showPrizm;
   }

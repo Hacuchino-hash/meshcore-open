@@ -1185,7 +1185,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   void _showContactInfo(BuildContext context) {
     final connector = Provider.of<MeshCoreConnector>(context, listen: false);
     final contact = _resolveContact(connector);
-    final showPrizm = PrizmAvailability.visible(context);
+    final showPrizm = PrizmAvailability.visible(context, listen: false);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
