@@ -219,6 +219,11 @@ const int cmdSetPathHashMode = 61;
 const int cmdSetDefaultFloodScope = 63; // FIRMWARE_VER_CODE 11+
 const int cmdGetDefaultFloodScope = 64; // FIRMWARE_VER_CODE 11+
 
+// Signing with the node's own identity key (companion MyMesh.cpp).
+const int cmdSignStart = 33;
+const int cmdSignData = 34;
+const int cmdSignFinish = 35;
+
 // Text message types
 const int txtTypePlain = 0;
 const int txtTypeCliData = 1;
@@ -271,6 +276,14 @@ const int respCodeAutoAddConfig = 25;
 const int respCodeAllowedRepeatFreq = 26;
 const int respCodeStats = 24;
 const int respCodeDefaultFloodScope = 28;
+const int respCodeSignStart = 19; // [19][reserved][max data length uint32 LE]
+const int respCodeSignature = 20; // [20][Ed25519 signature x64]
+
+/// Firmware MAX_SIGN_DATA_LEN: bytes one signing session can hold.
+const int maxSignDataLen = 8 * 1024;
+
+/// Bytes per CMD_SIGN_DATA frame; leaves room under [maxFrameSize].
+const int signDataChunkSize = 160;
 
 /// Region name field width in SET/GET_DEFAULT_FLOOD_SCOPE frames (NUL padded,
 /// so at most 30 name bytes).
@@ -638,6 +651,16 @@ Uint8List buildGetBattAndStorageFrame() {
 Uint8List buildGetStatsFrame(int statsType) {
   return Uint8List.fromList([cmdGetStats, statsType & 0xFF]);
 }
+
+/// Opens a signing session: [33]. The node answers RESP_CODE_SIGN_START.
+Uint8List buildSignStartFrame() => Uint8List.fromList([cmdSignStart]);
+
+/// Appends [chunk] to the data being signed: [34][bytes...]. OK or ERR.
+Uint8List buildSignDataFrame(List<int> chunk) =>
+    Uint8List.fromList([cmdSignData, ...chunk]);
+
+/// Signs everything sent since SIGN_START: [35]. RESP_CODE_SIGNATURE or ERR.
+Uint8List buildSignFinishFrame() => Uint8List.fromList([cmdSignFinish]);
 
 /// Path hash width on air: [61][0][mode], mode 0..2 → (mode+1) bytes per hop
 /// hash. Firmware rejects mode 3 (4-byte hashes are reserved).
