@@ -39,10 +39,8 @@ import '../widgets/network_map_online_layer.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../icons/los_icon.dart';
-import 'channels_screen.dart';
 import 'manual_path_trace_screen.dart';
 import 'chat_screen.dart';
-import 'contacts_screen.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/node_info_sheet.dart';
@@ -53,6 +51,7 @@ import '../helpers/snack_bar_builder.dart';
 import '../helpers/utf8_length_limiter.dart';
 import 'line_of_sight_map_screen.dart';
 import '../theme/theme_icons.dart';
+import '../utils/main_navigation.dart';
 
 const String _lastCameraKey = 'map_last_camera';
 
@@ -3211,20 +3210,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   void _handleQuickSwitch(int index, BuildContext context) {
     FocusManager.instance.primaryFocus?.unfocus();
     if (index == 2) return;
-    switch (index) {
-      case 0:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ContactsScreen(hideBackButton: true)),
-        );
-        break;
-      case 1:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ChannelsScreen(hideBackButton: true)),
-        );
-        break;
-    }
+    Navigator.pushReplacement(
+      context,
+      buildQuickSwitchRoute(quickSwitchPage(index)),
+    );
   }
 
   void _showMarkerInfo(_SharedMarker marker) {

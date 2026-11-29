@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../theme/mesh_theme.dart';
 import '../theme/theme_icons.dart';
+import 'nodakmesh_logo_icon.dart';
 
 class QuickSwitchBar extends StatelessWidget {
   final int selectedIndex;
@@ -128,6 +129,11 @@ class QuickSwitchBar extends StatelessWidget {
                       selected: true,
                     ),
                     label: context.l10n.nav_map,
+                  ),
+                  NavigationDestination(
+                    icon: const NodakMeshLogoIcon(),
+                    selectedIcon: const NodakMeshLogoIcon(),
+                    label: context.l10n.nav_nodakmesh,
                   ),
                 ],
               ),

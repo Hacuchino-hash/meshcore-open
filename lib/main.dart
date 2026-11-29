@@ -31,6 +31,8 @@ import 'services/message_retry_service.dart';
 import 'services/path_history_service.dart';
 import 'services/app_settings_service.dart';
 import 'services/network_map/network_map_upload_service.dart';
+import 'services/nodakmesh/nodakmesh_hub_service.dart';
+import 'services/prizm/prizm_availability.dart';
 import 'services/prizm/prizm_observer_service.dart';
 import 'services/notification_navigator.dart';
 import 'services/notification_service.dart';
@@ -220,6 +222,17 @@ void main() async {
     () => prizmObserverService.wantsLocationService,
   );
   unawaited(prizmObserverService.load());
+  final prizmAvailability = PrizmAvailability(
+    prefs: PrefsManager.instance,
+    connector: connector,
+    signedIn: () => prizmObserverService.isSignedIn,
+  );
+  unawaited(prizmAvailability.refresh());
+  final nodakMeshHubService = NodakMeshHubService(
+    connector: connector,
+    prizm: prizmObserverService,
+    prefs: PrefsManager.instance,
+  );
 
   await connector.restoreLastRadio();
 
@@ -245,6 +258,8 @@ void main() async {
       chatBackgroundService: chatBackgroundService,
       messageFilterService: messageFilterService,
       prizmObserverService: prizmObserverService,
+      prizmAvailability: prizmAvailability,
+      nodakMeshHubService: nodakMeshHubService,
     ),
   );
 }
@@ -394,6 +409,8 @@ class MeshCoreApp extends StatefulWidget {
   final ChatBackgroundService chatBackgroundService;
   final MessageFilterService messageFilterService;
   final PrizmObserverService prizmObserverService;
+  final PrizmAvailability prizmAvailability;
+  final NodakMeshHubService nodakMeshHubService;
 
   const MeshCoreApp({
     super.key,
@@ -417,6 +434,8 @@ class MeshCoreApp extends StatefulWidget {
     required this.chatBackgroundService,
     required this.messageFilterService,
     required this.prizmObserverService,
+    required this.prizmAvailability,
+    required this.nodakMeshHubService,
   });
 
   @override
@@ -530,6 +549,8 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.chatBackgroundService),
         ChangeNotifierProvider.value(value: widget.messageFilterService),
         ChangeNotifierProvider.value(value: widget.prizmObserverService),
+        ChangeNotifierProvider.value(value: widget.prizmAvailability),
+        ChangeNotifierProvider.value(value: widget.nodakMeshHubService),
       ],
       child: Consumer<AppSettingsService>(
         builder: (context, settingsService, child) {

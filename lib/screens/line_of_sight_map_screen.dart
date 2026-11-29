@@ -9,8 +9,6 @@ import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
-import '../screens/channels_screen.dart';
-import '../screens/contacts_screen.dart';
 import '../models/app_settings.dart';
 import '../services/app_settings_service.dart';
 import '../services/line_of_sight_service.dart';
@@ -24,6 +22,7 @@ import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../icons/los_icon.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/main_navigation.dart';
 
 class LineOfSightEndpoint {
   final String label;
@@ -1737,20 +1736,10 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
       Navigator.pop(context);
       return;
     }
-    switch (index) {
-      case 0:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ContactsScreen(hideBackButton: true)),
-        );
-        break;
-      case 1:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ChannelsScreen(hideBackButton: true)),
-        );
-        break;
-    }
+    Navigator.pushReplacement(
+      context,
+      buildQuickSwitchRoute(quickSwitchPage(index)),
+    );
   }
 
   void _showFrequencyInfoDialog(
