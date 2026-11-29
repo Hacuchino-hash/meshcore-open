@@ -14661,6 +14661,702 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prizm observer: paused'**
   String get prizm_indicatorPaused;
+
+  /// No description provided for @nav_nodakmesh.
+  ///
+  /// In en, this message translates to:
+  /// **'NodakMesh'**
+  String get nav_nodakmesh;
+
+  /// No description provided for @hub_title.
+  ///
+  /// In en, this message translates to:
+  /// **'NodakMesh'**
+  String get hub_title;
+
+  /// No description provided for @hub_tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'The MeshCore network for North Dakota and Minnesota'**
+  String get hub_tagline;
+
+  /// No description provided for @hub_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get hub_refresh;
+
+  /// No description provided for @hub_network.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get hub_network;
+
+  /// No description provided for @hub_statRepeaters.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters this week'**
+  String get hub_statRepeaters;
+
+  /// No description provided for @hub_statObservers.
+  ///
+  /// In en, this message translates to:
+  /// **'Observers now'**
+  String get hub_statObservers;
+
+  /// No description provided for @hub_statPhones.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones observing'**
+  String get hub_statPhones;
+
+  /// No description provided for @hub_updatedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {ago}'**
+  String hub_updatedAgo(String ago);
+
+  /// No description provided for @hub_offlineFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Numbers from {ago}'**
+  String hub_offlineFrom(String ago);
+
+  /// No description provided for @hub_networkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach Prizm. Check your connection and pull to refresh.'**
+  String get hub_networkUnavailable;
+
+  /// No description provided for @hub_openMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm Map'**
+  String get hub_openMap;
+
+  /// No description provided for @hub_openMapSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live coverage, nodes and packets'**
+  String get hub_openMapSubtitle;
+
+  /// No description provided for @hub_yourNodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nodes'**
+  String get hub_yourNodes;
+
+  /// No description provided for @hub_signInPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to Prizm to see the radio you claimed and the repeaters you maintain.'**
+  String get hub_signInPrompt;
+
+  /// No description provided for @hub_noNodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing claimed yet. Claim your radio in the Prizm observer, and repeaters you run from their admin screen.'**
+  String get hub_noNodes;
+
+  /// No description provided for @hub_nodeRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Your radio'**
+  String get hub_nodeRadio;
+
+  /// No description provided for @hub_nodeRepeater.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeater you maintain'**
+  String get hub_nodeRepeater;
+
+  /// No description provided for @hub_lastHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Last heard {ago}'**
+  String hub_lastHeard(String ago);
+
+  /// No description provided for @hub_downLastHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Down: last heard {ago}'**
+  String hub_downLastHeard(String ago);
+
+  /// No description provided for @hub_notHeardYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not heard by Prizm yet'**
+  String get hub_notHeardYet;
+
+  /// No description provided for @hub_down.
+  ///
+  /// In en, this message translates to:
+  /// **'Down'**
+  String get hub_down;
+
+  /// No description provided for @hub_batteryVolts.
+  ///
+  /// In en, this message translates to:
+  /// **'{volts} V'**
+  String hub_batteryVolts(String volts);
+
+  /// No description provided for @hub_nodesStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh. Showing the last known times.'**
+  String get hub_nodesStale;
+
+  /// No description provided for @hub_setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up for NodakMesh'**
+  String get hub_setupTitle;
+
+  /// No description provided for @hub_setupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked against your radio right now. Nothing changes until you tap.'**
+  String get hub_setupDescription;
+
+  /// No description provided for @hub_setupConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your radio to check it'**
+  String get hub_setupConnect;
+
+  /// No description provided for @hub_checkPresetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'US Radio Preset'**
+  String get hub_checkPresetTitle;
+
+  /// No description provided for @hub_checkPresetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'910.525 MHz, 62.5 kHz, SF7, CR 4/5'**
+  String get hub_checkPresetDone;
+
+  /// No description provided for @hub_checkPresetTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'NodakMesh uses 910.525 MHz, 62.5 kHz, SF7, CR 4/5. Now: {current}'**
+  String hub_checkPresetTodo(String current);
+
+  /// No description provided for @hub_checkPresetAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Use preset'**
+  String get hub_checkPresetAction;
+
+  /// No description provided for @hub_checkChannelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'#nodakmesh Channel'**
+  String get hub_checkChannelTitle;
+
+  /// No description provided for @hub_checkChannelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get hub_checkChannelDone;
+
+  /// No description provided for @hub_checkChannelTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Where NodakMesh members chat'**
+  String get hub_checkChannelTodo;
+
+  /// No description provided for @hub_checkChannelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get hub_checkChannelAction;
+
+  /// No description provided for @hub_checkAdvertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Flood Advert'**
+  String get hub_checkAdvertTitle;
+
+  /// No description provided for @hub_checkAdvertDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent, so others can find your radio'**
+  String get hub_checkAdvertDone;
+
+  /// No description provided for @hub_checkAdvertTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Let others on the mesh find your radio'**
+  String get hub_checkAdvertTodo;
+
+  /// No description provided for @hub_checkAdvertAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get hub_checkAdvertAction;
+
+  /// No description provided for @hub_checkObserverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm Observer'**
+  String get hub_checkObserverTitle;
+
+  /// No description provided for @hub_checkObserverDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapping coverage while you move'**
+  String get hub_checkObserverDone;
+
+  /// No description provided for @hub_checkObserverTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: map coverage while you move'**
+  String get hub_checkObserverTodo;
+
+  /// No description provided for @hub_checkObserverAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get hub_checkObserverAction;
+
+  /// No description provided for @hub_checkWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the radio'**
+  String get hub_checkWaiting;
+
+  /// No description provided for @hub_presetApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio set to the NodakMesh preset'**
+  String get hub_presetApplied;
+
+  /// No description provided for @hub_presetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio didn\'t accept the preset'**
+  String get hub_presetFailed;
+
+  /// No description provided for @hub_channelJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined #nodakmesh'**
+  String get hub_channelJoined;
+
+  /// No description provided for @hub_advertSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Flood advert sent'**
+  String get hub_advertSent;
+
+  /// No description provided for @hub_links.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get hub_links;
+
+  /// No description provided for @hub_linkGettingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting Started'**
+  String get hub_linkGettingStarted;
+
+  /// No description provided for @hub_linkGettingStartedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your first MeshCore node'**
+  String get hub_linkGettingStartedSubtitle;
+
+  /// No description provided for @hub_linkDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Guide'**
+  String get hub_linkDevices;
+
+  /// No description provided for @hub_linkDevicesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which radio to get'**
+  String get hub_linkDevicesSubtitle;
+
+  /// No description provided for @hub_linkFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware Releases'**
+  String get hub_linkFirmware;
+
+  /// No description provided for @hub_linkFirmwareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new and what to run'**
+  String get hub_linkFirmwareSubtitle;
+
+  /// No description provided for @hub_linkEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get hub_linkEvents;
+
+  /// No description provided for @hub_linkEventsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetups and community events'**
+  String get hub_linkEventsSubtitle;
+
+  /// No description provided for @hub_linkDiscord.
+  ///
+  /// In en, this message translates to:
+  /// **'Discord'**
+  String get hub_linkDiscord;
+
+  /// No description provided for @hub_linkDiscordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with the community'**
+  String get hub_linkDiscordSubtitle;
+
+  /// No description provided for @hub_linkPrizm.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm'**
+  String get hub_linkPrizm;
+
+  /// No description provided for @hub_linkPrizmSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The network dashboard'**
+  String get hub_linkPrizmSubtitle;
+
+  /// No description provided for @hub_linkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link'**
+  String get hub_linkFailed;
+
+  /// No description provided for @hub_setupPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up for NodakMesh?'**
+  String get hub_setupPromptTitle;
+
+  /// No description provided for @hub_setupPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This radio isn\'t on the NodakMesh preset or #nodakmesh channel yet. Nothing changes until you tap.'**
+  String get hub_setupPromptBody;
+
+  /// No description provided for @hub_setupPromptAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get hub_setupPromptAction;
+
+  /// No description provided for @hub_viewOnPrizm.
+  ///
+  /// In en, this message translates to:
+  /// **'View on Prizm'**
+  String get hub_viewOnPrizm;
+
+  /// No description provided for @hub_repeaterSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm'**
+  String get hub_repeaterSection;
+
+  /// No description provided for @hub_hardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware'**
+  String get hub_hardware;
+
+  /// No description provided for @hub_firmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware'**
+  String get hub_firmware;
+
+  /// No description provided for @hub_detecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking the repeater'**
+  String get hub_detecting;
+
+  /// No description provided for @hub_detectAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get hub_detectAgain;
+
+  /// No description provided for @hub_shareToPrizm.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to Prizm'**
+  String get hub_shareToPrizm;
+
+  /// No description provided for @hub_shareSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to Prizm to share this repeater\'s hardware'**
+  String get hub_shareSignedOut;
+
+  /// No description provided for @hub_shareCanEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the hardware and firmware to its Prizm profile'**
+  String get hub_shareCanEdit;
+
+  /// No description provided for @hub_shareShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm has the current hardware and firmware'**
+  String get hub_shareShared;
+
+  /// No description provided for @hub_shareNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the repeater to say what it is'**
+  String get hub_shareNothing;
+
+  /// No description provided for @hub_shareNotMaintainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim it on Prizm first to edit its profile'**
+  String get hub_shareNotMaintainer;
+
+  /// No description provided for @hub_shareLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking Prizm'**
+  String get hub_shareLoading;
+
+  /// No description provided for @hub_shareOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach Prizm'**
+  String get hub_shareOffline;
+
+  /// No description provided for @hub_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with Prizm'**
+  String get hub_shared;
+
+  /// No description provided for @hub_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share with Prizm. Try again later.'**
+  String get hub_shareFailed;
+
+  /// No description provided for @hub_shareForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm says you don\'t maintain this repeater'**
+  String get hub_shareForbidden;
+
+  /// No description provided for @hub_claimOnPrizm.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim on Prizm'**
+  String get hub_claimOnPrizm;
+
+  /// No description provided for @hub_claimOnPrizmSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prove you run it, so you can edit its Prizm profile'**
+  String get hub_claimOnPrizmSubtitle;
+
+  /// No description provided for @hub_restoringName.
+  ///
+  /// In en, this message translates to:
+  /// **'Putting the repeater\'s name back'**
+  String get hub_restoringName;
+
+  /// No description provided for @hub_restoredName.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater\'s name is back'**
+  String get hub_restoredName;
+
+  /// No description provided for @hub_restoreNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'This repeater\'s name still has a Prizm claim code in it.'**
+  String get hub_restoreNeeded;
+
+  /// No description provided for @hub_restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the name back'**
+  String get hub_restoreAction;
+
+  /// No description provided for @claim_explain.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm checks that you run this repeater by having it say a short code. The app adds the code to the repeater\'s name, sends one advert, and puts the name back as soon as Prizm hears it, or when you cancel. Nobody else can change the name, so that proves it\'s yours.'**
+  String get claim_explain;
+
+  /// No description provided for @claim_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get claim_start;
+
+  /// No description provided for @claim_stepStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a code from Prizm'**
+  String get claim_stepStart;
+
+  /// No description provided for @claim_stepReadName.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the repeater\'s name'**
+  String get claim_stepReadName;
+
+  /// No description provided for @claim_stepRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the code to the name'**
+  String get claim_stepRename;
+
+  /// No description provided for @claim_stepAdvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Send one advert'**
+  String get claim_stepAdvert;
+
+  /// No description provided for @claim_stepWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for an observer to hear it'**
+  String get claim_stepWait;
+
+  /// No description provided for @claim_stepRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the name back'**
+  String get claim_stepRestore;
+
+  /// No description provided for @claim_stepShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share hardware and firmware'**
+  String get claim_stepShare;
+
+  /// No description provided for @claim_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}'**
+  String claim_code(String code);
+
+  /// No description provided for @claim_tempName.
+  ///
+  /// In en, this message translates to:
+  /// **'For now: {name}'**
+  String claim_tempName(String name);
+
+  /// No description provided for @claim_waitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking every 15 seconds, {time} left'**
+  String claim_waitLeft(String time);
+
+  /// No description provided for @claim_done.
+  ///
+  /// In en, this message translates to:
+  /// **'You maintain this repeater on Prizm now.'**
+  String get claim_done;
+
+  /// No description provided for @claim_timedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'No observer has heard the advert yet, and the name is back. If an observer hears it later, the claim still goes through. You can also try again later.'**
+  String get claim_timedOut;
+
+  /// No description provided for @claim_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim cancelled. The name is back.'**
+  String get claim_cancelled;
+
+  /// No description provided for @claim_failSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Prizm sign-in expired. Sign in again, then try again.'**
+  String get claim_failSignedOut;
+
+  /// No description provided for @claim_failAlreadyMaintainer.
+  ///
+  /// In en, this message translates to:
+  /// **'You already maintain this repeater, or it has the most maintainers Prizm allows.'**
+  String get claim_failAlreadyMaintainer;
+
+  /// No description provided for @claim_failTooManyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s the most claims Prizm allows in a day. Try again tomorrow.'**
+  String get claim_failTooManyToday;
+
+  /// No description provided for @claim_failNotRepeater.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm doesn\'t list this node as a repeater or room yet. Wait until an observer has heard its advert, then try again.'**
+  String get claim_failNotRepeater;
+
+  /// No description provided for @claim_failNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach Prizm. Check your connection and try again.'**
+  String get claim_failNetwork;
+
+  /// No description provided for @claim_failNoReply.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater didn\'t answer. Try again, or move closer.'**
+  String get claim_failNoReply;
+
+  /// No description provided for @claim_failNameRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater refused the new name.'**
+  String get claim_failNameRejected;
+
+  /// No description provided for @claim_failExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code expired. Try again.'**
+  String get claim_failExpired;
+
+  /// No description provided for @claim_restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater didn\'t confirm its old name. The app tries again the next time you open this repeater.'**
+  String get claim_restoreFailed;
+
+  /// No description provided for @claim_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed, but the hardware wasn\'t shared. Use Share to Prizm.'**
+  String get claim_shareFailed;
+
+  /// No description provided for @hub_prizmUnknownBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizm is NodakMesh\'s network map for North Dakota and Minnesota. Check if it\'s available where you are.'**
+  String get hub_prizmUnknownBody;
+
+  /// No description provided for @hub_prizmCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my location'**
+  String get hub_prizmCheck;
+
+  /// No description provided for @hub_prizmCheckNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t tell where you are. Connect your radio if it has a position, or allow location.'**
+  String get hub_prizmCheckNoLocation;
 }
 
 class _AppLocalizationsDelegate
