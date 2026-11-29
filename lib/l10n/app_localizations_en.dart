@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Contacts';
@@ -1481,7 +1481,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Set MeshCore Open to \"Don\'t optimize\" in battery settings so messages keep arriving in the background';
+      'Set NodakMesh to \"Don\'t optimize\" in battery settings so messages keep arriving in the background';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5720,11 +5720,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Not connected to a radio. Reconnect in MeshCore Open and send your reply again.';
+      'Not connected to a radio. Reconnect in NodakMesh and send your reply again.';
 
   @override
   String get notification_replyTooLong =>
-      'Your reply is too long to send from a notification. Send it from MeshCore Open instead.';
+      'Your reply is too long to send from a notification. Send it from NodakMesh instead.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5732,11 +5732,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Your reply may not have been sent. Check in MeshCore Open and try again.';
+      'Your reply may not have been sent. Check in NodakMesh and try again.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open isn\'t running. Open it and send your reply again.';
+      'NodakMesh isn\'t running. Open it and send your reply again.';
 
   @override
   String get export_messagesTitle => 'Messages';

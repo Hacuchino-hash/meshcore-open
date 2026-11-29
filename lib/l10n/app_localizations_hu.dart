@@ -9,7 +9,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Kapcsolatok';
@@ -1500,7 +1500,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Állítsa be a MeshCore Open alkalmazást az akkumulátorbeállításokban a „Ne optimalizálja” értékre, hogy az üzenetek a háttérben is érkezzenek';
+      'Állítsa be a NodakMesh alkalmazást az akkumulátorbeállításokban a „Ne optimalizálja” értékre, hogy az üzenetek a háttérben is érkezzenek';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5798,11 +5798,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Nincs csatlakozás rádióhoz. Csatlakozzon újra a MeshCore Open alkalmazásban, és küldje el a választ újra.';
+      'Nincs csatlakozás rádióhoz. Csatlakozzon újra a NodakMesh alkalmazásban, és küldje el a választ újra.';
 
   @override
   String get notification_replyTooLong =>
-      'A válasz túl hosszú ahhoz, hogy értesítésből küldhető legyen. Küldje el helyette a MeshCore Open alkalmazásból.';
+      'A válasz túl hosszú ahhoz, hogy értesítésből küldhető legyen. Küldje el helyette a NodakMesh alkalmazásból.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5810,11 +5810,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Előfordulhat, hogy a válasz nem ment el. Ellenőrizze a MeshCore Open alkalmazásban, és próbálja újra.';
+      'Előfordulhat, hogy a válasz nem ment el. Ellenőrizze a NodakMesh alkalmazásban, és próbálja újra.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'A MeshCore Open nem fut. Nyissa meg, és küldje el a választ újra.';
+      'A NodakMesh nem fut. Nyissa meg, és küldje el a választ újra.';
 
   @override
   String get export_messagesTitle => 'Üzenetek';

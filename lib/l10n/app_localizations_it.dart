@@ -9,7 +9,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Contatti';
@@ -1506,7 +1506,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Imposta MeshCore Open su \"Non ottimizzare\" nelle impostazioni della batteria per continuare a ricevere i messaggi in background';
+      'Imposta NodakMesh su \"Non ottimizzare\" nelle impostazioni della batteria per continuare a ricevere i messaggi in background';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5802,11 +5802,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Non connesso a una radio. Riconnettiti in MeshCore Open e invia di nuovo la risposta.';
+      'Non connesso a una radio. Riconnettiti in NodakMesh e invia di nuovo la risposta.';
 
   @override
   String get notification_replyTooLong =>
-      'La tua risposta è troppo lunga per essere inviata da una notifica. Inviala da MeshCore Open.';
+      'La tua risposta è troppo lunga per essere inviata da una notifica. Inviala da NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5814,11 +5814,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'La tua risposta potrebbe non essere stata inviata. Controlla in MeshCore Open e riprova.';
+      'La tua risposta potrebbe non essere stata inviata. Controlla in NodakMesh e riprova.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open non è in esecuzione. Aprila e invia di nuovo la risposta.';
+      'NodakMesh non è in esecuzione. Aprila e invia di nuovo la risposta.';
 
   @override
   String get export_messagesTitle => 'Messaggi';

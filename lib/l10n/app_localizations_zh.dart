@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => '联系人';
@@ -1412,7 +1412,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      '在电池设置中将 MeshCore Open 设为“不优化”，这样后台也能继续接收消息';
+      '在电池设置中将 NodakMesh 设为“不优化”，这样后台也能继续接收消息';
 
   @override
   String get appSettings_channelMessageNotifications => '频道消息通知';
@@ -5403,21 +5403,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      '未连接到无线电。请在 MeshCore Open 中重新连接后再次发送回复。';
+      '未连接到无线电。请在 NodakMesh 中重新连接后再次发送回复。';
 
   @override
-  String get notification_replyTooLong =>
-      '回复太长，无法从通知中发送。请改为在 MeshCore Open 中发送。';
+  String get notification_replyTooLong => '回复太长，无法从通知中发送。请改为在 NodakMesh 中发送。';
 
   @override
   String get notification_replyUnavailable => '此对话已不在所连接的无线电上。';
 
   @override
-  String get notification_replySendFailed => '回复可能未发送。请在 MeshCore Open 中检查后重试。';
+  String get notification_replySendFailed => '回复可能未发送。请在 NodakMesh 中检查后重试。';
 
   @override
-  String get notification_replyAppNotRunning =>
-      'MeshCore Open 未在运行。请打开它并再次发送回复。';
+  String get notification_replyAppNotRunning => 'NodakMesh 未在运行。请打开它并再次发送回复。';
 
   @override
   String get export_messagesTitle => '消息';

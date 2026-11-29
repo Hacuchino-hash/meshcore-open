@@ -9,7 +9,7 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Contacten';
@@ -1499,7 +1499,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Zet MeshCore Open op \"Niet optimaliseren\" in de batterij-instellingen zodat berichten op de achtergrond blijven binnenkomen';
+      'Zet NodakMesh op \"Niet optimaliseren\" in de batterij-instellingen zodat berichten op de achtergrond blijven binnenkomen';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5772,11 +5772,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Niet verbonden met een radio. Maak opnieuw verbinding in MeshCore Open en verzend je antwoord opnieuw.';
+      'Niet verbonden met een radio. Maak opnieuw verbinding in NodakMesh en verzend je antwoord opnieuw.';
 
   @override
   String get notification_replyTooLong =>
-      'Je antwoord is te lang om vanuit een melding te verzenden. Verzend het vanuit MeshCore Open.';
+      'Je antwoord is te lang om vanuit een melding te verzenden. Verzend het vanuit NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5784,11 +5784,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Je antwoord is mogelijk niet verzonden. Controleer dit in MeshCore Open en probeer het opnieuw.';
+      'Je antwoord is mogelijk niet verzonden. Controleer dit in NodakMesh en probeer het opnieuw.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open is niet actief. Open de app en verzend je antwoord opnieuw.';
+      'NodakMesh is niet actief. Open de app en verzend je antwoord opnieuw.';
 
   @override
   String get export_messagesTitle => 'Berichten';

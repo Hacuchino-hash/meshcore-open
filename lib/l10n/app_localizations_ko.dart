@@ -9,7 +9,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => '연락처';
@@ -1435,7 +1435,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      '배터리 설정에서 MeshCore Open을 \"최적화 안 함\"으로 지정하면 백그라운드에서도 메시지가 계속 수신됩니다';
+      '배터리 설정에서 NodakMesh을 \"최적화 안 함\"으로 지정하면 백그라운드에서도 메시지가 계속 수신됩니다';
 
   @override
   String get appSettings_channelMessageNotifications => '채널 메시지 알림';
@@ -5540,22 +5540,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      '라디오에 연결되어 있지 않습니다. MeshCore Open에서 다시 연결한 뒤 답장을 다시 보내세요.';
+      '라디오에 연결되어 있지 않습니다. NodakMesh에서 다시 연결한 뒤 답장을 다시 보내세요.';
 
   @override
   String get notification_replyTooLong =>
-      '답장이 너무 길어 알림으로 전송할 수 없습니다. 대신 MeshCore Open에서 보내세요.';
+      '답장이 너무 길어 알림으로 전송할 수 없습니다. 대신 NodakMesh에서 보내세요.';
 
   @override
   String get notification_replyUnavailable => '이 대화는 연결된 라디오에 더 이상 없습니다.';
 
   @override
   String get notification_replySendFailed =>
-      '답장이 전송되지 않았을 수 있습니다. MeshCore Open에서 확인한 뒤 다시 시도하세요.';
+      '답장이 전송되지 않았을 수 있습니다. NodakMesh에서 확인한 뒤 다시 시도하세요.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open이 실행 중이 아닙니다. 앱을 연 뒤 답장을 다시 보내세요.';
+      'NodakMesh이 실행 중이 아닙니다. 앱을 연 뒤 답장을 다시 보내세요.';
 
   @override
   String get export_messagesTitle => '메시지';

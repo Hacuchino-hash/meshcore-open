@@ -160,9 +160,9 @@ class NotificationService {
       requestSoundPermission: true,
     );
     const windowsSettings = WindowsInitializationSettings(
-      appName: 'MeshCore Open',
-      appUserModelId: 'org.meshcore.open.app',
-      guid: 'e7ea8f85-72f5-4f36-91f6-038f740ccf86',
+      appName: 'NodakMesh',
+      appUserModelId: 'org.nodakmesh.app',
+      guid: '9ff75a97-4334-47a7-a65c-7d0ba413abe3',
     );
     const linuxSettings = LinuxInitializationSettings(
       defaultActionName: 'Open notification',

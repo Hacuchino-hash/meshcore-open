@@ -1,11 +1,11 @@
 {
-    "name": "meshcore_open",
-    "short_name": "meshcore_open",
+    "name": "NodakMesh",
+    "short_name": "NodakMesh",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0b0f17",
+    "theme_color": "#0b0f17",
+    "description": "NodakMesh: a MeshCore mesh radio app for North Dakota and Minnesota.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

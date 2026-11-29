@@ -9,7 +9,7 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Контакти';
@@ -1503,7 +1503,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Встановіть для MeshCore Open значення «Не оптимізувати» в налаштуваннях батареї, щоб повідомлення надходили й у фоні';
+      'Встановіть для NodakMesh значення «Не оптимізувати» в налаштуваннях батареї, щоб повідомлення надходили й у фоні';
 
   @override
   String get appSettings_channelMessageNotifications => 'Сповіщення каналів';
@@ -5822,11 +5822,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Немає з’єднання з радіо. Підключіться знову в MeshCore Open і надішліть відповідь ще раз.';
+      'Немає з’єднання з радіо. Підключіться знову в NodakMesh і надішліть відповідь ще раз.';
 
   @override
   String get notification_replyTooLong =>
-      'Ваша відповідь задовга для надсилання з повідомлення. Надішліть її з MeshCore Open.';
+      'Ваша відповідь задовга для надсилання з повідомлення. Надішліть її з NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5834,11 +5834,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Можливо, вашу відповідь не було надіслано. Перевірте у MeshCore Open і спробуйте ще раз.';
+      'Можливо, вашу відповідь не було надіслано. Перевірте у NodakMesh і спробуйте ще раз.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open не запущено. Відкрийте його та надішліть відповідь ще раз.';
+      'NodakMesh не запущено. Відкрийте його та надішліть відповідь ще раз.';
 
   @override
   String get export_messagesTitle => 'Повідомлення';

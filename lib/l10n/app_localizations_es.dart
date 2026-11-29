@@ -9,7 +9,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Contactos';
@@ -1501,7 +1501,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Establece MeshCore Open en \"No optimizar\" en los ajustes de batería para que los mensajes sigan llegando en segundo plano';
+      'Establece NodakMesh en \"No optimizar\" en los ajustes de batería para que los mensajes sigan llegando en segundo plano';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5797,11 +5797,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Sin conexión con una radio. Vuelve a conectarte en MeshCore Open y envía tu respuesta de nuevo.';
+      'Sin conexión con una radio. Vuelve a conectarte en NodakMesh y envía tu respuesta de nuevo.';
 
   @override
   String get notification_replyTooLong =>
-      'Tu respuesta es demasiado larga para enviarla desde una notificación. Envíala desde MeshCore Open.';
+      'Tu respuesta es demasiado larga para enviarla desde una notificación. Envíala desde NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5809,11 +5809,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Puede que tu respuesta no se haya enviado. Compruébalo en MeshCore Open e inténtalo de nuevo.';
+      'Puede que tu respuesta no se haya enviado. Compruébalo en NodakMesh e inténtalo de nuevo.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open no está en ejecución. Ábrelo y envía tu respuesta de nuevo.';
+      'NodakMesh no está en ejecución. Ábrelo y envía tu respuesta de nuevo.';
 
   @override
   String get export_messagesTitle => 'Mensajes';

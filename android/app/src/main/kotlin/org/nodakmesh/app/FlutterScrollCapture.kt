@@ -1,4 +1,4 @@
-package com.meshcore.meshcore_open
+package org.nodakmesh.app
 
 import android.app.Activity
 import android.graphics.Bitmap

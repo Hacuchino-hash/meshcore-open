@@ -9,7 +9,7 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Kontakty';
@@ -1514,7 +1514,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Ustaw w ustawieniach baterii aplikacji MeshCore Open opcję „Nie optymalizuj”, aby wiadomości przychodziły w tle';
+      'Ustaw w ustawieniach baterii aplikacji NodakMesh opcję „Nie optymalizuj”, aby wiadomości przychodziły w tle';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5839,11 +5839,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Brak połączenia z radiem. Połącz się ponownie w MeshCore Open i wyślij odpowiedź jeszcze raz.';
+      'Brak połączenia z radiem. Połącz się ponownie w NodakMesh i wyślij odpowiedź jeszcze raz.';
 
   @override
   String get notification_replyTooLong =>
-      'Twoja odpowiedź jest za długa, aby wysłać ją z powiadomienia. Wyślij ją zamiast tego z MeshCore Open.';
+      'Twoja odpowiedź jest za długa, aby wysłać ją z powiadomienia. Wyślij ją zamiast tego z NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5851,11 +5851,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Twoja odpowiedź mogła nie zostać wysłana. Sprawdź w MeshCore Open i spróbuj ponownie.';
+      'Twoja odpowiedź mogła nie zostać wysłana. Sprawdź w NodakMesh i spróbuj ponownie.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open nie jest uruchomiony. Otwórz go i wyślij odpowiedź jeszcze raz.';
+      'NodakMesh nie jest uruchomiony. Otwórz go i wyślij odpowiedź jeszcze raz.';
 
   @override
   String get export_messagesTitle => 'Wiadomości';

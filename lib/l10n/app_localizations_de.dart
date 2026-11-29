@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Kontakte';
@@ -1509,7 +1509,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Setzen Sie MeshCore Open in den Akkueinstellungen auf „Nicht optimieren“, damit Nachrichten auch im Hintergrund ankommen';
+      'Setzen Sie NodakMesh in den Akkueinstellungen auf „Nicht optimieren“, damit Nachrichten auch im Hintergrund ankommen';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5810,11 +5810,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Keine Verbindung zu einem Funkgerät. Stellen Sie die Verbindung in MeshCore Open wieder her und senden Sie Ihre Antwort erneut.';
+      'Keine Verbindung zu einem Funkgerät. Stellen Sie die Verbindung in NodakMesh wieder her und senden Sie Ihre Antwort erneut.';
 
   @override
   String get notification_replyTooLong =>
-      'Ihre Antwort ist zu lang, um aus einer Benachrichtigung heraus gesendet zu werden. Senden Sie sie stattdessen aus MeshCore Open.';
+      'Ihre Antwort ist zu lang, um aus einer Benachrichtigung heraus gesendet zu werden. Senden Sie sie stattdessen aus NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5822,11 +5822,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Ihre Antwort wurde möglicherweise nicht gesendet. Prüfen Sie dies in MeshCore Open und versuchen Sie es erneut.';
+      'Ihre Antwort wurde möglicherweise nicht gesendet. Prüfen Sie dies in NodakMesh und versuchen Sie es erneut.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open wird nicht ausgeführt. Öffnen Sie die App und senden Sie Ihre Antwort erneut.';
+      'NodakMesh wird nicht ausgeführt. Öffnen Sie die App und senden Sie Ihre Antwort erneut.';
 
   @override
   String get export_messagesTitle => 'Nachrichten';

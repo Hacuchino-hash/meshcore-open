@@ -9,7 +9,7 @@ class AppLocalizationsBg extends AppLocalizations {
   AppLocalizationsBg([String locale = 'bg']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Контакти';
@@ -1509,7 +1509,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Задайтете за MeshCore Open стойност „Не оптимизирай“ в настройките на батерията, за да продължават да пристигат съобщения във фона';
+      'Задайтете за NodakMesh стойност „Не оптимизирай“ в настройките на батерията, за да продължават да пристигат съобщения във фона';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5798,11 +5798,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Няма връзка с радиото. Свържете се отново в MeshCore Open и изпратете отговора си повторно.';
+      'Няма връзка с радиото. Свържете се отново в NodakMesh и изпратете отговора си повторно.';
 
   @override
   String get notification_replyTooLong =>
-      'Отговорът ви е твърде дълъг, за да бъде изпратен от известие. Изпратете го от MeshCore Open.';
+      'Отговорът ви е твърде дълъг, за да бъде изпратен от известие. Изпратете го от NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5810,11 +5810,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Възможно отговорът ви да не е изпратен. Проверете в MeshCore Open и опитайте отново.';
+      'Възможно отговорът ви да не е изпратен. Проверете в NodakMesh и опитайте отново.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open не работи. Отворете го и изпратете отговора си повторно.';
+      'NodakMesh не работи. Отворете го и изпратете отговора си повторно.';
 
   @override
   String get export_messagesTitle => 'Съобщения';

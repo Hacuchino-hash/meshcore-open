@@ -9,7 +9,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Contacts';
@@ -1506,7 +1506,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Définissez MeshCore Open sur « Ne pas optimiser » dans les paramètres de batterie pour que les messages continuent d\'arriver en arrière-plan';
+      'Définissez NodakMesh sur « Ne pas optimiser » dans les paramètres de batterie pour que les messages continuent d\'arriver en arrière-plan';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5813,11 +5813,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Non connecté à une radio. Reconnectez-vous dans MeshCore Open et renvoyez votre réponse.';
+      'Non connecté à une radio. Reconnectez-vous dans NodakMesh et renvoyez votre réponse.';
 
   @override
   String get notification_replyTooLong =>
-      'Votre réponse est trop longue pour être envoyée depuis une notification. Envoyez-la depuis MeshCore Open.';
+      'Votre réponse est trop longue pour être envoyée depuis une notification. Envoyez-la depuis NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5825,11 +5825,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'Votre réponse n\'a peut-être pas été envoyée. Vérifiez dans MeshCore Open et réessayez.';
+      'Votre réponse n\'a peut-être pas été envoyée. Vérifiez dans NodakMesh et réessayez.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open n\'est pas actif. Ouvrez l\'application et renvoyez votre réponse.';
+      'NodakMesh n\'est pas actif. Ouvrez l\'application et renvoyez votre réponse.';
 
   @override
   String get export_messagesTitle => 'Messages';

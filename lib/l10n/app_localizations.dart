@@ -136,7 +136,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open'**
+  /// **'NodakMesh'**
   String get appTitle;
 
   /// No description provided for @nav_contacts.
@@ -2734,7 +2734,7 @@ abstract class AppLocalizations {
   /// No description provided for @appSettings_batteryOptimizationSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Set MeshCore Open to \"Don\'t optimize\" in battery settings so messages keep arriving in the background'**
+  /// **'Set NodakMesh to \"Don\'t optimize\" in battery settings so messages keep arriving in the background'**
   String get appSettings_batteryOptimizationSubtitle;
 
   /// No description provided for @appSettings_channelMessageNotifications.
@@ -9818,13 +9818,13 @@ abstract class AppLocalizations {
   /// No description provided for @notification_replyNotConnected.
   ///
   /// In en, this message translates to:
-  /// **'Not connected to a radio. Reconnect in MeshCore Open and send your reply again.'**
+  /// **'Not connected to a radio. Reconnect in NodakMesh and send your reply again.'**
   String get notification_replyNotConnected;
 
   /// No description provided for @notification_replyTooLong.
   ///
   /// In en, this message translates to:
-  /// **'Your reply is too long to send from a notification. Send it from MeshCore Open instead.'**
+  /// **'Your reply is too long to send from a notification. Send it from NodakMesh instead.'**
   String get notification_replyTooLong;
 
   /// No description provided for @notification_replyUnavailable.
@@ -9836,13 +9836,13 @@ abstract class AppLocalizations {
   /// No description provided for @notification_replySendFailed.
   ///
   /// In en, this message translates to:
-  /// **'Your reply may not have been sent. Check in MeshCore Open and try again.'**
+  /// **'Your reply may not have been sent. Check in NodakMesh and try again.'**
   String get notification_replySendFailed;
 
   /// No description provided for @notification_replyAppNotRunning.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open isn\'t running. Open it and send your reply again.'**
+  /// **'NodakMesh isn\'t running. Open it and send your reply again.'**
   String get notification_replyAppNotRunning;
 
   /// No description provided for @export_messagesTitle.

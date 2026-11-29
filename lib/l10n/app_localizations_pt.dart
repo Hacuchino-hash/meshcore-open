@@ -9,7 +9,7 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Contatos';
@@ -1504,7 +1504,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Defina o MeshCore Open como \"Não otimizar\" nas configurações de bateria para que as mensagens continuem a chegar em segundo plano';
+      'Defina o NodakMesh como \"Não otimizar\" nas configurações de bateria para que as mensagens continuem a chegar em segundo plano';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -5795,11 +5795,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      'Não conectado a um rádio. Reconecte no MeshCore Open e envie a sua resposta novamente.';
+      'Não conectado a um rádio. Reconecte no NodakMesh e envie a sua resposta novamente.';
 
   @override
   String get notification_replyTooLong =>
-      'A sua resposta é demasiado longa para ser enviada a partir de uma notificação. Envie-a pelo MeshCore Open.';
+      'A sua resposta é demasiado longa para ser enviada a partir de uma notificação. Envie-a pelo NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -5807,11 +5807,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notification_replySendFailed =>
-      'A sua resposta pode não ter sido enviada. Verifique no MeshCore Open e tente novamente.';
+      'A sua resposta pode não ter sido enviada. Verifique no NodakMesh e tente novamente.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'O MeshCore Open não está em execução. Abra-o e envie a sua resposta novamente.';
+      'O NodakMesh não está em execução. Abra-o e envie a sua resposta novamente.';
 
   @override
   String get export_messagesTitle => 'Mensagens';
@@ -8307,7 +8307,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   AppLocalizationsPtPt() : super('pt_PT');
 
   @override
-  String get appTitle => 'MeshCore Open';
+  String get appTitle => 'NodakMesh';
 
   @override
   String get nav_contacts => 'Contactos';
@@ -9799,7 +9799,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      'Defina o MeshCore Open como \"Não otimizar\" nas definições de bateria para as mensagens continuarem a chegar em segundo plano';
+      'Defina o NodakMesh como \"Não otimizar\" nas definições de bateria para as mensagens continuarem a chegar em segundo plano';
 
   @override
   String get appSettings_channelMessageNotifications =>
@@ -14048,11 +14048,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get notification_replyNotConnected =>
-      'Sem ligação a um rádio. Volte a ligar no MeshCore Open e envie novamente a resposta.';
+      'Sem ligação a um rádio. Volte a ligar no NodakMesh e envie novamente a resposta.';
 
   @override
   String get notification_replyTooLong =>
-      'A resposta é demasiado longa para ser enviada a partir de uma notificação. Envie-a a partir do MeshCore Open.';
+      'A resposta é demasiado longa para ser enviada a partir de uma notificação. Envie-a a partir do NodakMesh.';
 
   @override
   String get notification_replyUnavailable =>
@@ -14060,11 +14060,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get notification_replySendFailed =>
-      'A resposta pode não ter sido enviada. Verifique no MeshCore Open e tente novamente.';
+      'A resposta pode não ter sido enviada. Verifique no NodakMesh e tente novamente.';
 
   @override
   String get notification_replyAppNotRunning =>
-      'O MeshCore Open não está em execução. Abra-o e envie novamente a resposta.';
+      'O NodakMesh não está em execução. Abra-o e envie novamente a resposta.';
 
   @override
   String get export_messagesTitle => 'Mensagens';
