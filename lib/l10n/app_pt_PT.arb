@@ -320,7 +320,7 @@
   "appSettings_holidayAnimations": "Animações de mensagens festivas",
   "appSettings_holidayAnimationsSubtitle": "Morcegos, um peru, o Pai Natal ou fogo de artifício quando alguém envia uma saudação festiva",
   "themes_title": "Temas",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Cores padrão, segue a definição Claro / Escuro",
   "themes_builtIn": "Incluídos",
   "themes_holidays": "Festividades",

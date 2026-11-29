@@ -370,7 +370,7 @@
   "appSettings_holidayAnimations": "Animace svátečních zpráv",
   "appSettings_holidayAnimationsSubtitle": "Netopýři, krocan, Santa nebo ohňostroj, když někdo pošle sváteční přání",
   "themes_title": "Motivy",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Standardní barvy, řídí se nastavením Světlý / Tmavý",
   "themes_builtIn": "Vestavěné",
   "themes_holidays": "Svátky",

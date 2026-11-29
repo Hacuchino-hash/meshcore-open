@@ -3600,7 +3600,7 @@
   "appSettings_holidayAnimations": "Feiertags-Animationen in Nachrichten",
   "appSettings_holidayAnimationsSubtitle": "Fledermäuse, ein Truthahn, der Weihnachtsmann oder Feuerwerk, wenn jemand einen Feiertagsgruß schreibt",
   "themes_title": "Designs",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Standardfarben, folgt der Einstellung Hell / Dunkel",
   "themes_builtIn": "Vorinstalliert",
   "themes_holidays": "Feiertage",

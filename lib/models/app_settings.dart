@@ -327,7 +327,7 @@ class AppSettings {
     this.channelMinHops = 2,
     this.channelMinHopsRetries = 1,
     this.channelMinHopsCountRepeaters = false,
-    this.themeMode = 'system',
+    this.themeMode = 'dark',
     this.customThemes = const [],
     this.activeThemeId,
     this.holidayAnimationsEnabled = true,
@@ -590,7 +590,7 @@ class AppSettings {
       channelMinHopsRetries: json['channel_min_hops_retries'] as int? ?? 1,
       channelMinHopsCountRepeaters:
           json['channel_min_hops_count_repeaters'] as bool? ?? false,
-      themeMode: json['theme_mode'] as String? ?? 'system',
+      themeMode: json['theme_mode'] as String? ?? 'dark',
       customThemes:
           (json['custom_themes'] as List<dynamic>?)
               ?.whereType<Map>()

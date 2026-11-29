@@ -3498,7 +3498,7 @@
   "appSettings_holidayAnimations": "Animacje świątecznych wiadomości",
   "appSettings_holidayAnimationsSubtitle": "Nietoperze, indyk, Mikołaj lub fajerwerki, gdy ktoś wyśle świąteczne życzenia",
   "themes_title": "Motywy",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Standardowe kolory, zależą od ustawienia Jasny / Ciemny",
   "themes_builtIn": "Wbudowane",
   "themes_holidays": "Święta",

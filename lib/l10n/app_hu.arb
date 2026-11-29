@@ -3504,7 +3504,7 @@
   "appSettings_holidayAnimations": "Ünnepi üzenet-animációk",
   "appSettings_holidayAnimationsSubtitle": "Denevérek, pulyka, Mikulás vagy tűzijáték, ha valaki ünnepi jókívánságot küld",
   "themes_title": "Témák",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Alapszínek, a Világos / Sötét beállítást követi",
   "themes_builtIn": "Beépített",
   "themes_holidays": "Ünnepek",

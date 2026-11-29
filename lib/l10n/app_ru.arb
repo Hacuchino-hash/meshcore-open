@@ -2762,7 +2762,7 @@
   "appSettings_holidayAnimations": "Анимации праздничных сообщений",
   "appSettings_holidayAnimationsSubtitle": "Летучие мыши, индейка, Дед Мороз или салют, когда кто-то отправляет праздничное поздравление",
   "themes_title": "Темы",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Стандартные цвета, зависят от настройки «Светлая / Тёмная»",
   "themes_builtIn": "Встроенные",
   "themes_holidays": "Праздники",

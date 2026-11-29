@@ -3,27 +3,34 @@ import 'package:flutter/material.dart';
 import '../models/custom_theme.dart';
 import 'theme_icons.dart';
 
-/// MeshCore palette — high-contrast slate surfaces with sky-blue accents.
+/// NodakMesh palette, taken from the nodakmesh.org design tokens
+/// (`src/styles/global.css`): "night prairie" near-black surfaces with a
+/// faint navy cast, the site's accent blue, and wheat gold for highlights.
 class MeshPalette {
   MeshPalette._();
 
   // Surfaces shared with the map overlays and navigation.
-  static const bg = Color(0xFF0B1220);
-  static const bg1 = Color(0xFF0F172A);
-  static const bg2 = Color(0xFF162033);
-  static const bg3 = Color(0xFF1E293B);
-  static const bg4 = Color(0xFF334155);
+  static const bg = Color(0xFF0B0F17);
+  static const bg1 = Color(0xFF131A26);
+  static const bg2 = Color(0xFF161C29);
+  static const bg3 = Color(0xFF1D2535);
+  static const bg4 = Color(0xFF283246);
 
-  // Lines — lifted for clearer element separation on the near-black surface
-  static const line = Color(0xFF2A3850);
-  static const line2 = Color(0xFF3B4A61);
+  // Hairlines: navy-tinted, a step above the site's so cards still separate
+  // on small, bright phone screens.
+  static const line = Color(0xFF243044);
+  static const line2 = Color(0xFF38465E);
   static const line3 = Color(0xFF546376);
 
-  // Ink — muted tones brightened for readable secondary/tertiary text in dark
-  static const ink = Color(0xFFF8FAFC);
-  static const ink2 = Color(0xFFD5DEE9);
-  static const ink3 = Color(0xFFAAB6C6);
-  static const ink4 = Color(0xFF828FA3);
+  // Ink: all of these keep at least 4.5:1 on every dark surface above.
+  static const ink = Color(0xFFF0F4F8);
+  static const ink2 = Color(0xFFB4C0D0);
+  static const ink3 = Color(0xFF94A3B8);
+  static const ink4 = Color(0xFF8391A6);
+
+  // Wheat gold: highlights only (the section-road node, small accents).
+  static const wheat = Color(0xFFE2B65A);
+  static const lightWheat = Color(0xFF8A5A0A);
 
   // Signal-quality green (used only for SNR coloring, not UI chrome)
   static const signal = Color(0xFF22C55E);
@@ -41,30 +48,34 @@ class MeshPalette {
   static const alertLine = Color(0x66EF4444);
 
   // Blue — primary map/app accent
-  static const blue = Color(0xFF0EA5E9);
-  static const blueDim = Color(0xFF0284C7);
-  static const blueBg = Color(0x290EA5E9);
-  static const blueLine = Color(0x800EA5E9);
+  static const blue = Color(0xFF498CF7);
+  static const blueDim = Color(0xFF2F6FD6);
+  static const blueBg = Color(0x29498CF7);
+  static const blueLine = Color(0x80498CF7);
 
   // Magenta
   static const magenta = Color(0xFFDE7FDB);
   static const magentaBg = Color(0x1CDE7FDB);
   static const magentaLine = Color(0x47DE7FDB);
 
-  // Me bubble (dusk blue)
-  static const me = Color(0xFF0C4A6E);
-  static const meBorder = Color(0xFF0369A1);
-  static const meInk = Color(0xFFF0F9FF);
+  // Me bubble (prairie-night blue)
+  static const me = Color(0xFF1A3260);
+  static const meBorder = Color(0xFF2F6FD6);
+  static const meInk = Color(0xFFF0F4F8);
 
   // ── Light variant (used when user explicitly picks light theme)
-  static const lightBg = Color(0xFFF4F6F8);
-  static const lightBg1 = Color(0xFFEAEEF2);
-  static const lightBg2 = Color(0xFFDFE5EA);
-  static const lightLine = Color(0xFFC3CCD4);
-  static const lightInk = Color(0xFF10161B);
-  static const lightInk2 = Color(0xFF3C4853);
-  static const lightInk3 = Color(0xFF69767F);
-  static const lightBlue = Color(0xFF2F6EA8);
+  static const lightBg = Color(0xFFF8FAFC);
+  static const lightBg1 = Color(0xFFFFFFFF);
+  static const lightBg2 = Color(0xFFEEF2F7);
+  static const lightLine = Color(0xFFC5CFDC);
+  static const lightInk = Color(0xFF0F172A);
+  static const lightInk2 = Color(0xFF475569);
+  static const lightInk3 = Color(0xFF5B6779);
+  static const lightBlue = Color(0xFF2257D6);
+
+  // Light me bubble: a pale tint of the accent with dark ink.
+  static const lightMe = Color(0xFFDCE6FB);
+  static const lightMeBorder = Color(0xFF9DB8EF);
 }
 
 /// High-contrast semantic colors for UI rendered over variable map tiles.
@@ -83,7 +94,7 @@ class MapPalette {
   static const shared = Color(0xFF0369A1);
 
   static const panelLight = Color(0xF0FFFFFF);
-  static const panelDark = Color(0xF50B1220);
+  static const panelDark = Color(0xF50B0F17);
   static const textPrimary = Color(0xFFF8FAFC);
   static const textSecondary = Color(0xFFCBD5E1);
   static const textMuted = Color(0xFF94A3B8);
@@ -103,8 +114,8 @@ class LosPalette {
   static const marginal = Color(0xFFF59E0B);
   static const clear = Color(0xFF22C55E);
   static const selected = Color(0xFF0EA5E9);
-  static const chartBackground = Color(0xFF0B1220);
-  static const panelDark = Color(0xF00F172A);
+  static const chartBackground = Color(0xFF0B0F17);
+  static const panelDark = Color(0xF0131A26);
   static const panelLight = Color(0xF5FFFFFF);
   static const text = Color(0xFFF8FAFC);
   static const textMuted = Color(0xFFCBD5E1);
@@ -118,6 +129,9 @@ class MeshFonts {
   MeshFonts._();
 
   static const sans = 'Inter';
+
+  /// Headings, as on nodakmesh.org.
+  static const heading = 'Archivo';
   static const mono = 'JetBrains Mono';
   static const display = 'Instrument Serif';
   static const emoji = 'Noto Color Emoji';
@@ -222,11 +236,18 @@ class MeshBubbleTheme extends ThemeExtension<MeshBubbleTheme> {
     required this.meInk,
   });
 
-  /// The stock dusk-blue bubble used by the built-in light and dark themes.
+  /// The stock bubble used by the built-in dark theme.
   static const standard = MeshBubbleTheme(
     me: MeshPalette.me,
     meBorder: MeshPalette.meBorder,
     meInk: MeshPalette.meInk,
+  );
+
+  /// The stock bubble used by the built-in light theme.
+  static const standardLight = MeshBubbleTheme(
+    me: MeshPalette.lightMe,
+    meBorder: MeshPalette.lightMeBorder,
+    meInk: MeshPalette.lightInk,
   );
 
   static MeshBubbleTheme of(BuildContext context) =>
@@ -259,15 +280,17 @@ class MeshTheme {
   static ThemeData dark() {
     const scheme = ColorScheme.dark(
       primary: MeshPalette.blue,
-      onPrimary: Colors.white,
-      primaryContainer: Color(0xFF075985),
+      // Dark ink on the accent, like the site's solid buttons (6:1; white
+      // would be 3.4:1).
+      onPrimary: MeshPalette.bg,
+      primaryContainer: Color(0xFF1A3260),
       onPrimaryContainer: Colors.white,
-      secondary: MeshPalette.magenta,
-      onSecondary: Colors.white,
-      secondaryContainer: Color(0xFF331A33),
+      secondary: MeshPalette.wheat,
+      onSecondary: MeshPalette.bg,
+      secondaryContainer: Color(0xFF3A2E12),
       onSecondaryContainer: Colors.white,
       tertiary: MeshPalette.warn,
-      onTertiary: Color(0xFF0B1220),
+      onTertiary: MeshPalette.bg,
       tertiaryContainer: Color(0xFF78350F),
       onTertiaryContainer: Colors.white,
       error: MeshPalette.alert,
@@ -303,12 +326,12 @@ class MeshTheme {
     const scheme = ColorScheme.light(
       primary: MeshPalette.lightBlue,
       onPrimary: Colors.white,
-      primaryContainer: Color(0xFFD3E4F5),
-      onPrimaryContainer: Color(0xFF12354F),
-      secondary: Color(0xFF8C4A8A),
+      primaryContainer: Color(0xFFDCE6FB),
+      onPrimaryContainer: Color(0xFF12306F),
+      secondary: MeshPalette.lightWheat,
       onSecondary: Colors.white,
-      secondaryContainer: Color(0xFFEFD6EE),
-      onSecondaryContainer: Color(0xFF3D1A3C),
+      secondaryContainer: Color(0xFFF6E7C8),
+      onSecondaryContainer: Color(0xFF3F2904),
       tertiary: Color(0xFF9A5B16),
       onTertiary: Colors.white,
       tertiaryContainer: Color(0xFFF8E3C9),
@@ -319,19 +342,20 @@ class MeshTheme {
       onErrorContainer: Color(0xFF5C1A12),
       surface: MeshPalette.lightBg,
       onSurface: MeshPalette.lightInk,
-      surfaceContainerLowest: MeshPalette.lightBg,
+      surfaceContainerLowest: MeshPalette.lightBg1,
       surfaceContainerLow: MeshPalette.lightBg1,
       surfaceContainer: MeshPalette.lightBg1,
       surfaceContainerHigh: MeshPalette.lightBg2,
-      surfaceContainerHighest: Color(0xFFD2DAE1),
+      surfaceContainerHighest: Color(0xFFE6EBF2),
       onSurfaceVariant: MeshPalette.lightInk2,
       outline: MeshPalette.lightLine,
-      outlineVariant: Color(0xFFD8DEE5),
+      outlineVariant: Color(0xFFDBE2EC),
+      inversePrimary: MeshPalette.blue,
     );
     return _build(
       scheme,
       Brightness.light,
-      MeshBubbleTheme.standard,
+      MeshBubbleTheme.standardLight,
       MeshIconTheme.none,
       MeshMapTheme.standard,
     );
@@ -392,7 +416,7 @@ class MeshTheme {
     MeshIconTheme icons,
     MeshMapTheme map,
   ) {
-    final baseText =
+    final sansText =
         Typography.material2021(
           platform: TargetPlatform.android,
           colorScheme: scheme,
@@ -402,6 +426,23 @@ class MeshTheme {
           fontFamily: MeshFonts.sans,
           fontFamilyFallback: MeshFonts.sansFallback,
         );
+    // Large headings use Archivo, as on nodakmesh.org; everything from
+    // titleMedium down stays Inter for legibility in lists and settings.
+    TextStyle? heading(TextStyle? style) => style?.copyWith(
+      fontFamily: MeshFonts.heading,
+      fontFamilyFallback: [MeshFonts.sans, ...MeshFonts.sansFallback],
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.2,
+    );
+    final baseText = sansText.copyWith(
+      displayLarge: heading(sansText.displayLarge),
+      displayMedium: heading(sansText.displayMedium),
+      displaySmall: heading(sansText.displaySmall),
+      headlineLarge: heading(sansText.headlineLarge),
+      headlineMedium: heading(sansText.headlineMedium),
+      headlineSmall: heading(sansText.headlineSmall),
+      titleLarge: heading(sansText.titleLarge),
+    );
 
     // SettingsReveal uses surfaceContainerHighest, so inactive slider tracks and
     // drag bubbles need a distinct step toward onSurfaceVariant / inverseSurface
@@ -446,10 +487,10 @@ class MeshTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          fontFamily: MeshFonts.sans,
-          fontFamilyFallback: MeshFonts.sansFallback,
+          fontFamily: MeshFonts.heading,
+          fontFamilyFallback: const [MeshFonts.sans, ...MeshFonts.sansFallback],
           fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
           color: scheme.onSurface,
         ),

@@ -3487,7 +3487,7 @@
   "appSettings_holidayAnimations": "Sviatočné animácie správ",
   "appSettings_holidayAnimationsSubtitle": "Netopiere, moriak, Santa alebo ohňostroj, keď niekto pošle sviatočné želanie",
   "themes_title": "Témy",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Štandardné farby, riadi sa nastavením Svetlý / Tmavý",
   "themes_builtIn": "Vstavané",
   "themes_holidays": "Sviatky",

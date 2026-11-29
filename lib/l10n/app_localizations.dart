@@ -2062,7 +2062,7 @@ abstract class AppLocalizations {
   /// No description provided for @themes_default.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore'**
+  /// **'NodakMesh'**
   String get themes_default;
 
   /// No description provided for @themes_defaultSubtitle.

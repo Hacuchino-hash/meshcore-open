@@ -1114,7 +1114,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get themes_title => 'Temi';
 
   @override
-  String get themes_default => 'MeshCore';
+  String get themes_default => 'NodakMesh';
 
   @override
   String get themes_defaultSubtitle =>

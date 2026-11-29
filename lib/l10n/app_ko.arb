@@ -3595,7 +3595,7 @@
   "appSettings_holidayAnimations": "명절 메시지 애니메이션",
   "appSettings_holidayAnimationsSubtitle": "누군가 명절 인사를 보내면 박쥐, 칠면조, 산타, 불꽃놀이가 나타납니다",
   "themes_title": "테마",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "기본 색상, 밝음/어두움 설정을 따릅니다",
   "themes_builtIn": "기본 제공",
   "themes_holidays": "명절",

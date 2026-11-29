@@ -3599,7 +3599,7 @@
   "appSettings_holidayAnimations": "Animaciones de mensajes festivos",
   "appSettings_holidayAnimationsSubtitle": "Murciélagos, un pavo, Papá Noel o fuegos artificiales cuando alguien envía un saludo festivo",
   "themes_title": "Temas",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Colores estándar, sigue el ajuste Claro / Oscuro",
   "themes_builtIn": "Incluidos",
   "themes_holidays": "Fiestas",

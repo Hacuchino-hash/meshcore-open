@@ -3599,7 +3599,7 @@
   "appSettings_holidayAnimations": "Animations des messages de fête",
   "appSettings_holidayAnimationsSubtitle": "Chauves-souris, dinde, Père Noël ou feux d'artifice quand quelqu'un envoie des vœux de fête",
   "themes_title": "Thèmes",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Couleurs standard, suit le réglage Clair / Sombre",
   "themes_builtIn": "Intégrés",
   "themes_holidays": "Fêtes",

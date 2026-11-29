@@ -1039,7 +1039,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themes_title => '主题';
 
   @override
-  String get themes_default => 'MeshCore';
+  String get themes_default => 'NodakMesh';
 
   @override
   String get themes_defaultSubtitle => '标准颜色，跟随浅色/深色设置';

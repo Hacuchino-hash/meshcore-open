@@ -3445,7 +3445,7 @@
   "appSettings_holidayAnimations": "Анімації святкових повідомлень",
   "appSettings_holidayAnimationsSubtitle": "Кажани, індик, Дід Мороз або феєрверк, коли хтось надсилає святкове привітання",
   "themes_title": "Теми",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Стандартні кольори, залежать від налаштування «Світла / Темна»",
   "themes_builtIn": "Вбудовані",
   "themes_holidays": "Свята",

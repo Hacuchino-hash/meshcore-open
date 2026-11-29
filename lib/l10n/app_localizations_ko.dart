@@ -1059,7 +1059,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get themes_title => '테마';
 
   @override
-  String get themes_default => 'MeshCore';
+  String get themes_default => 'NodakMesh';
 
   @override
   String get themes_defaultSubtitle => '기본 색상, 밝음/어두움 설정을 따릅니다';

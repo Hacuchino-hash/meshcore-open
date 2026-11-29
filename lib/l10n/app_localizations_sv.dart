@@ -1099,7 +1099,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get themes_title => 'Teman';
 
   @override
-  String get themes_default => 'MeshCore';
+  String get themes_default => 'NodakMesh';
 
   @override
   String get themes_defaultSubtitle =>

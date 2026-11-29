@@ -454,7 +454,7 @@
   "appSettings_holidayAnimations": "Holiday message animations",
   "appSettings_holidayAnimationsSubtitle": "Bats, a turkey, Santa or fireworks when someone sends a holiday greeting",
   "themes_title": "Themes",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Standard colors, follows the Light / Dark setting",
   "themes_builtIn": "Built-in",
   "themes_holidays": "Holidays",

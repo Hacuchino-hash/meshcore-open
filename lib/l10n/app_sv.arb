@@ -3460,7 +3460,7 @@
   "appSettings_holidayAnimations": "Helganimationer i meddelanden",
   "appSettings_holidayAnimationsSubtitle": "Fladdermöss, en kalkon, tomten eller fyrverkerier när någon skickar en helghälsning",
   "themes_title": "Teman",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Standardfärger, följer inställningen Ljust / Mörkt",
   "themes_builtIn": "Inbyggda",
   "themes_holidays": "Helger",

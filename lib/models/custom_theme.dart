@@ -183,6 +183,19 @@ class CustomTheme {
 
   /// Ready-made themes. They also serve as starting points for new ones.
   static const List<CustomTheme> presets = [
+    // The upstream MeshCore Open colors, kept for anyone who prefers them.
+    CustomTheme(
+      id: '${presetIdPrefix}meshcore',
+      name: 'MeshCore',
+      background: Color(0xFF0B1220),
+      accent: Color(0xFF0EA5E9),
+    ),
+    CustomTheme(
+      id: '${presetIdPrefix}meshcore_light',
+      name: 'MeshCore Light',
+      background: Color(0xFFF4F6F8),
+      accent: Color(0xFF2F6EA8),
+    ),
     CustomTheme(
       id: '${presetIdPrefix}forest',
       name: 'Forest',

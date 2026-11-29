@@ -1058,7 +1058,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get themes_title => 'テーマ';
 
   @override
-  String get themes_default => 'MeshCore';
+  String get themes_default => 'NodakMesh';
 
   @override
   String get themes_defaultSubtitle => '標準の色。ライト/ダークの設定に合わせます';

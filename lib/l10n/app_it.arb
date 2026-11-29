@@ -3599,7 +3599,7 @@
   "appSettings_holidayAnimations": "Animazioni dei messaggi di festa",
   "appSettings_holidayAnimationsSubtitle": "Pipistrelli, tacchino, Babbo Natale o fuochi d'artificio quando qualcuno invia un augurio di festa",
   "themes_title": "Temi",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Colori standard, segue l'impostazione Chiaro / Scuro",
   "themes_builtIn": "Integrati",
   "themes_holidays": "Festività",

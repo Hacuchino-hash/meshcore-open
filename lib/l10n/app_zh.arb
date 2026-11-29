@@ -3470,7 +3470,7 @@
   "appSettings_holidayAnimations": "节日消息动画",
   "appSettings_holidayAnimationsSubtitle": "有人发送节日祝福时，显示蝙蝠、火鸡、圣诞老人或烟花",
   "themes_title": "主题",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "标准颜色，跟随浅色/深色设置",
   "themes_builtIn": "内置",
   "themes_holidays": "节日",

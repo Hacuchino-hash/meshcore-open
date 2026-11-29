@@ -3595,7 +3595,7 @@
   "appSettings_holidayAnimations": "祝日メッセージのアニメーション",
   "appSettings_holidayAnimationsSubtitle": "祝日のあいさつが届くと、コウモリ、七面鳥、サンタ、花火が表示されます",
   "themes_title": "テーマ",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "標準の色。ライト/ダークの設定に合わせます",
   "themes_builtIn": "標準のテーマ",
   "themes_holidays": "祝日",

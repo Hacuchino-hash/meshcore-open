@@ -150,6 +150,9 @@ flutter:
     - family: JetBrains Mono
       fonts:
         - asset: assets/fonts/JetBrainsMono.ttf
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/Archivo.ttf
 
 flutter_launcher_icons:
   android: true

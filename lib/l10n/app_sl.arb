@@ -3466,7 +3466,7 @@
   "appSettings_holidayAnimations": "Animacije praznikov v sporočilih",
   "appSettings_holidayAnimationsSubtitle": "Netopirji, puran, božiček ali ognjemet, ko nekdo pošlje praznično voščilo",
   "themes_title": "Teme",
-  "themes_default": "MeshCore",
+  "themes_default": "NodakMesh",
   "themes_defaultSubtitle": "Standardne barve, sledi nastavitvi Svetlo / Temno",
   "themes_builtIn": "Vgrajene",
   "themes_holidays": "Prazniki",
