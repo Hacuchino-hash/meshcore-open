@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../connector/meshcore_connector.dart';
+import '../../connector/meshcore_protocol.dart';
 import '../../models/channel.dart';
 import '../../models/contact.dart';
 import '../../utils/app_logger.dart';
@@ -233,7 +234,7 @@ class NodakMeshHubService extends ChangeNotifier {
   String? get radioPk {
     final key = _connector.selfPublicKey;
     if (!_connector.isConnected || key == null || key.isEmpty) return null;
-    return _connector.selfPublicKeyHex.toLowerCase();
+    return pubKeyToHex(key).toLowerCase();
   }
 
   Map<String, dynamic> _map(String key) {
