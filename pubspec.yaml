@@ -158,9 +158,16 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "mesh-icon.png"
+  # iOS masks the corners itself, so it gets a full-bleed square.
+  image_path_ios: "mesh-icon-square.png"
   remove_alpha_ios: true
-  adaptive_icon_background: "#9F9D95"
+  adaptive_icon_background: "#0b0f17"
   adaptive_icon_foreground: "assets/icons/ic_foreground.png"
+  macos:
+    generate: true
+  windows:
+    generate: true
+    icon_size: 256
 
   # To add assets to your application, add an assets section, like this:
   # assets:
