@@ -2,6 +2,8 @@
 
 MeshCore Open is an open-source Flutter client for MeshCore LoRa mesh networking devices. These guides describe current user-facing features and their requirements. Reviewed against app `9.5.0+18` on October 11, 2026. Hardware behavior still depends on platform, radio, and firmware.
 
+This copy is the NodakMesh fork; see [what NodakMesh changes](nodakmesh.md).
+
 ## Start here
 
 1. Use compatible MeshCore companion firmware and [connect a radio](scanner-and-connection.md).

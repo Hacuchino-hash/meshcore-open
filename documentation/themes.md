@@ -4,16 +4,16 @@ Themes change the app's colors, icons, map markers, and (optionally) chat backgr
 
 ## How to Access
 
-**Settings → App Settings → Appearance → Color theme** opens the Themes screen. The tile's subtitle shows the theme in use ("MeshCore" for the standard theme), with a color swatch when a custom or preset theme is active.
+**Settings → App Settings → Appearance → Color theme** opens the Themes screen. The tile's subtitle shows the theme in use ("NodakMesh" for the standard theme), with a color swatch when a custom or preset theme is active.
 
 ## Light / Dark and Color Theme
 
 Appearance has two related controls:
 
-- **Theme** (System / Light / Dark): the brightness of the standard MeshCore theme.
-- **Color theme**: the standard MeshCore theme, a built-in preset, a holiday theme, or one of your own.
+- **Theme** (System / Light / Dark): the brightness of the standard NodakMesh theme. New installs start in Dark.
+- **Color theme**: the standard NodakMesh theme, a built-in preset, a holiday theme, or one of your own.
 
-A custom or preset theme sets its own brightness (a dark background makes a dark theme), so while one is active, none of the System / Light / Dark buttons is selected. Tapping one of them goes back to the standard MeshCore theme in that mode.
+A custom or preset theme sets its own brightness (a dark background makes a dark theme), so while one is active, none of the System / Light / Dark buttons is selected. Tapping one of them goes back to the standard NodakMesh theme in that mode.
 
 ## Themes Screen
 
@@ -25,8 +25,8 @@ Themes you created or imported. Each has a menu with **Edit**, **Copy theme code
 
 ### Built-in
 
-- **MeshCore**: the standard colors, following the Light / Dark setting.
-- Presets: Forest, Ocean, Ember, Grape, High Contrast, Paper, Mint, and Sky.
+- **NodakMesh**: the standard colors, following the Light / Dark setting.
+- Presets: MeshCore and MeshCore Light (the upstream MeshCore Open colors), Forest, Ocean, Ember, Grape, High Contrast, Paper, Mint, and Sky.
 
 Preset menus offer **Customize a copy** (opens the editor on a copy under "My themes") and **Copy theme code**. Presets themselves can't be edited.
 

@@ -43,13 +43,13 @@ Custom, preset and holiday themes (colours, icons, map markers, chat backgrounds
 
 ## 3. Typography
 
-Fonts (`MeshFonts`): `Inter` (sans, the default), `JetBrains Mono` (mono), each with system fallbacks. `MeshTheme.display()` (serif) exists but is not used.
+Fonts (`MeshFonts`): `Inter` (sans, the default), `Archivo` (headings: app bar titles, `titleLarge` and larger), `JetBrains Mono` (mono), each with system fallbacks. `MeshTheme.display()` (serif) exists but is not used.
 
 The text theme is the Material 3 2021 type scale (`Typography.material2021`) with Inter and `onSurface` colour applied in `MeshTheme._build`. Sizes are Flutter's defaults:
 
 | Style | Size / weight | Used for |
 |---|---|---|
-| `titleLarge` | 22 / 400 | Rare large headings |
+| `titleLarge` | Archivo 22 / 700 | Rare large headings (`display*` and `headline*` are Archivo 700 too) |
 | `titleMedium` | 16 / 500 | Sheet titles (`BottomSheetHeader`, w700), empty-state titles (`EmptyState`, w600) |
 | `titleSmall` | 14 / 500 | Sub-headings inside cards, banner titles (`RadioDisconnectedBanner`, w700) |
 | `bodyLarge` | 16 / 400 | Body text; **settings tile titles at w600** (`meshTileTitleStyle`) |
@@ -62,7 +62,7 @@ Component text set explicitly in `MeshTheme._build`:
 
 | Component | Style |
 |---|---|
-| App bar title | 20, w600, letter-spacing -0.2 |
+| App bar title | Archivo 20, w700, letter-spacing -0.2 |
 | Filled / elevated button | 14, w600 |
 | Segmented button | 13, w600 |
 | Tab bar | 13.5, w700 selected, w500 unselected |
