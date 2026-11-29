@@ -314,16 +314,20 @@ class PrizmObserverService extends ChangeNotifier {
     _signInError = null;
     final request = PrizmAuthRequest.create(baseUrl: _api.baseUrl);
     _pendingAuth = request;
-    await _secure.write(
-      key: _kPendingAuthKey,
-      value: jsonEncode({'v': request.pkce.verifier, 's': request.state}),
+    // Kept so a sign-in survives Android ending the app while the browser
+    // is open. Without a keyring (some desktops) it lives in memory only.
+    await _secureTry(
+      () => _secure.write(
+        key: _kPendingAuthKey,
+        value: jsonEncode({'v': request.pkce.verifier, 's': request.state}),
+      ),
     );
     _signInBusy = true;
     notifyListeners();
     final opened = await launchUrl(
       request.url,
       mode: LaunchMode.inAppBrowserView,
-    );
+    ).catchError((Object _) => false);
     if (!opened) {
       _signInBusy = false;
       _signInError = 'browser';
@@ -345,7 +349,7 @@ class PrizmObserverService extends ChangeNotifier {
     final request = _pendingAuth;
     if (request == null) return false;
     _pendingAuth = null;
-    await _secure.delete(key: _kPendingAuthKey);
+    await _secureTry(() => _secure.delete(key: _kPendingAuthKey));
     _signInBusy = true;
     _signInError = null;
     notifyListeners();
@@ -385,9 +389,17 @@ class PrizmObserverService extends ChangeNotifier {
     _claimState = PrizmClaimState.unknown;
     _meCheckedForPk = null;
     _pendingClaim = null;
-    await _secure.delete(key: _kSessionKey);
+    await _secureTry(() => _secure.delete(key: _kSessionKey));
     _sync();
     notifyListeners();
+  }
+
+  Future<void> _secureTry(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (e) {
+      appLogger.warn('Prizm: secure storage failed: $e', tag: 'Prizm');
+    }
   }
 
   /// Runs [call] with the session token; a 401 signs out and asks the user
