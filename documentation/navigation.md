@@ -9,7 +9,7 @@ Launch → Connect a radio → [Connect via BLE/USB/TCP] → Channels Screen
 Launch (a radio connected before) → Channels Screen (offline until connected)
 ```
 
-After connecting, the three main screens (Contacts, Channels, Map) are accessible via a persistent bottom navigation bar called the **QuickSwitchBar**.
+After connecting, the main screens (Contacts, Channels, Map, NodakMesh) are accessible via a persistent bottom navigation bar called the **QuickSwitchBar**.
 
 ## Quick Switch Bar
 
@@ -20,8 +20,11 @@ The QuickSwitchBar is a Material 3 `NavigationBar` with a frosted-glass visual t
 | 0 | People | Contacts | ContactsScreen |
 | 1 | Tag | Channels | ChannelsScreen |
 | 2 | Map | Map | MapScreen |
+| 3 | NodakMesh logo | NodakMesh | NodakMeshHubScreen ([NodakMesh hub](nodakmesh-hub.md)) |
 
-Tapping a tab replaces the current screen with a subtle fade + slight horizontal nudge transition (220ms forward, 200ms reverse). The back button is suppressed on all three main screens — navigation between them is flat, not stacked. All icons use outline variants (`people_outline`, `tag`, `map_outlined`) following Material 3 conventions.
+`quickSwitchPage(index)` in `lib/utils/main_navigation.dart` maps each index to its screen, and every main screen's quick-switch handler uses it, so a new tab is one destination in `QuickSwitchBar` plus one entry there.
+
+Tapping a tab replaces the current screen with a subtle fade + slight horizontal nudge transition (220ms forward, 200ms reverse). The back button is suppressed on all main screens — navigation between them is flat, not stacked. All icons use outline variants (`people_outline`, `tag`, `map_outlined`) following Material 3 conventions.
 
 ## Disconnection
 
