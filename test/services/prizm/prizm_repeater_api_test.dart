@@ -220,4 +220,58 @@ void main() {
     api = client((_) => json({'error': 'Not found'}, 404));
     expect(await api.nodeStatus(pk), isNull);
   });
+
+  test('antenna catalog: groups, gain (null when unknown) and kind', () async {
+    final api = client(
+      (_) => json({
+        'groups': [
+          {
+            'name': 'Outdoor and base station',
+            'antennas': [
+              {
+                'name': 'RAK 5.8 dBi Fiberglass Antenna',
+                'gainDbi': 5.8,
+                'kind': 'base',
+              },
+              {'name': 'Mystery whip', 'gainDbi': null, 'kind': 'handheld'},
+            ],
+          },
+        ],
+      }),
+    );
+    final groups = await api.antennaCatalog();
+    expect(requests.single.url.path, '/api/prizm/antennas/catalog');
+    expect(requests.single.headers.containsKey('Authorization'), isFalse);
+    expect(groups.single.name, 'Outdoor and base station');
+    expect(groups.single.antennas.first.gainDbi, 5.8);
+    expect(groups.single.antennas.last.gainDbi, isNull);
+    expect(groups.single.antennas.last.kind, 'handheld');
+  });
+
+  test('node profile: empty, read and partial PUT', () async {
+    var api = client((_) => json({}));
+    final empty = await api.nodeProfile('pza_x', pk);
+    expect(empty.antenna, '');
+    expect(
+      requests.single.url.path,
+      '/api/prizm/app/node/${pk.toLowerCase()}/profile',
+    );
+
+    api = client((_) => json({'antenna': 'A', 'gainDbi': 3, 'heightFt': 20}));
+    final p = await api.nodeProfile('pza_x', pk);
+    expect(p.gainDbi, 3.0);
+    expect(p.heightFt, 20.0);
+
+    api = client((_) => json({'ok': true}));
+    await api.putNodeProfile('pza_x', pk, {'heightFt': 25});
+    expect(jsonDecode(requests.single.body), {'heightFt': 25});
+
+    api = client(
+      (_) => json({'error': 'that node is a maintained repeater'}, 409),
+    );
+    await expectLater(
+      api.putNodeProfile('pza_x', pk, {'antenna': 'A'}),
+      throwsA(isA<PrizmApiException>().having((e) => e.statusCode, 's', 409)),
+    );
+  });
 }

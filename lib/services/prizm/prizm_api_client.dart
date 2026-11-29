@@ -216,6 +216,41 @@ class PrizmNetworkStats {
   }
 }
 
+/// One antenna in Prizm's catalog. Its [name] is the value to store in a
+/// profile's `antenna`; anything else shows as "Other" on the website.
+class PrizmAntenna {
+  final String name;
+  final double? gainDbi;
+  final String? connector;
+
+  /// `base` or `handheld`.
+  final String kind;
+
+  const PrizmAntenna({
+    required this.name,
+    this.gainDbi,
+    this.connector,
+    this.kind = '',
+  });
+}
+
+class PrizmAntennaGroup {
+  final String name;
+  final List<PrizmAntenna> antennas;
+
+  const PrizmAntennaGroup(this.name, this.antennas);
+}
+
+/// The antenna set-up of a node this user claimed
+/// (`/api/prizm/app/node/<pk>/profile`). Empty when nothing is set.
+class PrizmNodeProfile {
+  final String antenna;
+  final double? gainDbi;
+  final double? heightFt;
+
+  const PrizmNodeProfile({this.antenna = '', this.gainDbi, this.heightFt});
+}
+
 class PrizmClaimChallenge {
   final String nonce;
   final String message;
@@ -617,6 +652,71 @@ class PrizmApiClient {
     'firmware': firmware,
     'source': 'app',
   });
+
+  // ---- Antennas ----
+
+  static double? _double(Object? value) =>
+      value is num ? value.toDouble() : null;
+
+  /// `GET /api/prizm/antennas/catalog` (public, cacheable for a day).
+  Future<List<PrizmAntennaGroup>> antennaCatalog() async {
+    final response = await _send('GET', '/api/prizm/antennas/catalog');
+    if (response.statusCode != 200) throw _error(response);
+    final groups = _json(response)['groups'];
+    return [
+      if (groups is List)
+        for (final g in groups)
+          if (g is Map && g['name'] is String)
+            PrizmAntennaGroup(g['name'] as String, [
+              if (g['antennas'] is List)
+                for (final a in g['antennas'] as List)
+                  if (a is Map && a['name'] is String)
+                    PrizmAntenna(
+                      name: a['name'] as String,
+                      gainDbi: _double(a['gainDbi']),
+                      connector: a['connector'] is String
+                          ? a['connector'] as String
+                          : null,
+                      kind: a['kind'] is String ? a['kind'] as String : '',
+                    ),
+            ]),
+    ];
+  }
+
+  /// `GET /api/prizm/app/node/<pk>/profile`: a claimed node's antenna. 403
+  /// when this user hasn't claimed it.
+  Future<PrizmNodeProfile> nodeProfile(String token, String pk) async {
+    final response = await _send(
+      'GET',
+      '/api/prizm/app/node/${pk.toLowerCase()}/profile',
+      token: token,
+    );
+    if (response.statusCode != 200) throw _error(response);
+    final json = _json(response);
+    return PrizmNodeProfile(
+      antenna: json['antenna'] is String ? json['antenna'] as String : '',
+      gainDbi: _double(json['gainDbi']),
+      heightFt: _double(json['heightFt']),
+    );
+  }
+
+  /// `PUT /api/prizm/app/node/<pk>/profile` with only [fields] (`antenna`,
+  /// `gainDbi`, `heightFt`, `changedOn`); the rest are kept. 403 not
+  /// claimed by this user, 409 a maintained repeater (use
+  /// [putRepeaterProfile]).
+  Future<void> putNodeProfile(
+    String token,
+    String pk,
+    Map<String, Object?> fields,
+  ) async {
+    final response = await _send(
+      'PUT',
+      '/api/prizm/app/node/${pk.toLowerCase()}/profile',
+      token: token,
+      body: fields,
+    );
+    if (response.statusCode != 200) throw _error(response);
+  }
 
   // ---- Public network data (no sign-in) ----
 
