@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../screens/prizm_observer_screen.dart';
+import '../services/prizm/prizm_availability.dart';
 import '../services/prizm/prizm_observer_service.dart';
 import '../services/prizm/prizm_position.dart';
 import 'mesh_nav_tile.dart';
@@ -42,7 +43,9 @@ class PrizmObserverSettingsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final service = PrizmObserverService.maybeWatch(context);
-    if (service == null) return const SizedBox.shrink();
+    if (service == null || !PrizmAvailability.visible(context, account: true)) {
+      return const SizedBox.shrink();
+    }
     final l10n = context.l10n;
     final reasons = service.pauseReasons;
     final String subtitle;
@@ -88,6 +91,7 @@ class PrizmObserverIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     final service = PrizmObserverService.maybeWatch(context);
     if (service == null ||
+        !PrizmAvailability.visible(context) ||
         !service.isSignedIn ||
         !service.sharing ||
         !service.radioConnected) {
