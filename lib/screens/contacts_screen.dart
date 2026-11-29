@@ -38,12 +38,11 @@ import '../widgets/unread_badge.dart';
 import '../helpers/snack_bar_builder.dart';
 import 'add_contact_screen.dart';
 import 'bookmarks_screen.dart';
-import 'channels_screen.dart';
 import 'chat_screen.dart';
 import 'discovery_screen.dart';
-import 'map_screen.dart';
 import '../review_mode/review_mode_banner.dart';
 import 'repeater_hub_screen.dart';
+import '../utils/main_navigation.dart';
 
 enum RoomLoginDestination { chat, management }
 
@@ -1187,20 +1186,10 @@ class _ContactsScreenState extends State<ContactsScreen> {
   void _handleQuickSwitch(int index, BuildContext context) {
     FocusManager.instance.primaryFocus?.unfocus();
     if (index == 0) return;
-    switch (index) {
-      case 1:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ChannelsScreen(hideBackButton: true)),
-        );
-        break;
-      case 2:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const MapScreen(hideBackButton: true)),
-        );
-        break;
-    }
+    Navigator.pushReplacement(
+      context,
+      buildQuickSwitchRoute(quickSwitchPage(index)),
+    );
   }
 
   void _showRepeaterLogin(BuildContext context, Contact repeater) {

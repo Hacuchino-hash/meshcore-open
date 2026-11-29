@@ -29,12 +29,16 @@ class RepeaterCommandService {
   final MeshCoreConnector _connector;
   final Set<_PendingCommand> _pendingCommands = {};
   final Map<String, _PendingCommand> _pendingByPrefix = {};
-  int _prefixCounter = 0;
+  int _prefixCounter;
 
   static const int maxRetries = 5;
   static final RegExp _prefixPattern = RegExp(r'^[0-9A-Fa-f]{2}\|');
 
-  RepeaterCommandService(this._connector);
+  /// [prefixStart] offsets the `XX|` reply prefixes, so a service that runs
+  /// beside a screen's own (the NodakMesh hardware check) doesn't reuse its
+  /// prefixes and take its replies.
+  RepeaterCommandService(this._connector, {int prefixStart = 0})
+    : _prefixCounter = prefixStart;
 
   /// Send a CLI command to a repeater with automatic retries
   /// Returns a future that completes when a response is received or after max retries.

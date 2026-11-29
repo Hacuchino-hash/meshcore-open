@@ -1,3 +1,5 @@
+import 'package:http/testing.dart';
+import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:io';
 
@@ -58,6 +60,14 @@ import 'package:meshcore_open/screens/settings_screen.dart';
 import 'package:meshcore_open/screens/tcp_screen.dart';
 import 'package:meshcore_open/screens/telemetry_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
+import 'package:meshcore_open/screens/nodakmesh_hub_screen.dart';
+import 'package:meshcore_open/services/nodakmesh/nodakmesh_hub_service.dart';
+import 'package:meshcore_open/services/prizm/prizm_api_client.dart';
+import 'package:meshcore_open/services/prizm/prizm_availability.dart';
+import 'package:meshcore_open/services/prizm/prizm_geo.dart';
+import 'package:meshcore_open/services/prizm/prizm_observer_service.dart';
+import 'package:meshcore_open/services/prizm/prizm_settings.dart';
+import 'package:meshcore_open/services/prizm/prizm_upload_queue.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/ble_debug_log_service.dart';
@@ -100,6 +110,25 @@ Future<_Env> _connect(WidgetTester tester) async {
     link: ConnectorChessLink(connector, settings: settings),
     startHousekeeping: false,
   );
+  final fence = PrizmGeofence.fromJson(
+    File('assets/prizm/nd-mn.json').readAsStringSync(),
+  );
+  // Prizm answers nothing useful: the hub shows its empty and error states.
+  final prizm = PrizmObserverService(
+    connector: connector,
+    api: PrizmApiClient(
+      client: MockClient((_) async => http.Response('{}', 404)),
+    ),
+    geofence: fence,
+    queue: MemoryPrizmUploadQueue(),
+    settings: PrizmSettings(PrefsManager.instance),
+  );
+  final availability = PrizmAvailability(
+    prefs: PrefsManager.instance,
+    fence: fence,
+    phonePosition: () async => (lat: 46.8772, lon: -96.7898),
+    radioPosition: () => null,
+  );
   final env = _Env(connector, [
     ChangeNotifierProvider.value(value: connector),
     ChangeNotifierProvider.value(value: chess),
@@ -120,6 +149,15 @@ Future<_Env> _connect(WidgetTester tester) async {
     ChangeNotifierProvider.value(value: ReceivedImageStore()),
     ChangeNotifierProvider.value(
       value: NetworkMapUploadService(connector: connector, settings: settings),
+    ),
+    ChangeNotifierProvider.value(value: prizm),
+    ChangeNotifierProvider.value(value: availability),
+    ChangeNotifierProvider.value(
+      value: NodakMeshHubService(
+        connector: connector,
+        prizm: prizm,
+        prefs: PrefsManager.instance,
+      ),
     ),
   ]);
   await tester.runAsync(() async {
@@ -281,6 +319,7 @@ final Map<String, _ScreenBuilder> _screens = {
     return ChannelMessagePathScreen(message: msgs.last);
   },
   'Telemetry': (c) => TelemetryScreen(contact: _contactOfType(c, advTypeChat)),
+  'NodakMeshHub': (c) => const NodakMeshHubScreen(),
   'RepeaterHub': (c) => RepeaterHubScreen(
     repeater: _contactOfType(c, advTypeRepeater),
     password: '',

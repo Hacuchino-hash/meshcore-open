@@ -71,6 +71,30 @@ class PrizmLocationSource {
     }
   }
 
+  /// A rough position (approximate access is enough), for deciding whether
+  /// the phone is in North Dakota or Minnesota. Never shows a permission
+  /// prompt; null without access or a fix.
+  Future<({double lat, double lon})?> coarsePosition() async {
+    try {
+      final access = await check();
+      if (access != PrizmLocationAccess.granted &&
+          access != PrizmLocationAccess.approximate) {
+        return null;
+      }
+      final position =
+          await Geolocator.getLastKnownPosition() ??
+          await Geolocator.getCurrentPosition(
+            locationSettings: const LocationSettings(
+              accuracy: LocationAccuracy.low,
+              timeLimit: Duration(seconds: 15),
+            ),
+          );
+      return (lat: position.latitude, lon: position.longitude);
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Fixes every [interval], best accuracy, from the fused provider when the
   /// phone has one. Keeps running in the background while the app's
   /// foreground service (type `location`) runs.

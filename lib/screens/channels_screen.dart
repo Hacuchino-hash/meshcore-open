@@ -37,9 +37,9 @@ import '../helpers/utf8_length_limiter.dart';
 import 'bookmarks_screen.dart';
 import 'channel_chat_screen.dart';
 import 'community_qr_scanner_screen.dart';
-import 'contacts_screen.dart';
-import 'map_screen.dart';
 import '../review_mode/review_mode_banner.dart';
+import '../utils/main_navigation.dart';
+import '../widgets/nodakmesh_setup_checklist.dart';
 
 class ChannelsScreen extends StatefulWidget {
   final bool hideBackButton;
@@ -153,6 +153,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         body: Column(
           children: [
             const ReviewModeBanner(),
+            const NodakMeshSetupBanner(),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async {
@@ -692,20 +693,10 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
   void _handleQuickSwitch(int index, BuildContext context) {
     FocusManager.instance.primaryFocus?.unfocus();
     if (index == 1) return;
-    switch (index) {
-      case 0:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ContactsScreen(hideBackButton: true)),
-        );
-        break;
-      case 2:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const MapScreen(hideBackButton: true)),
-        );
-        break;
-    }
+    Navigator.pushReplacement(
+      context,
+      buildQuickSwitchRoute(quickSwitchPage(index)),
+    );
   }
 
   Widget _buildFilterButton(UiViewStateService viewState) {

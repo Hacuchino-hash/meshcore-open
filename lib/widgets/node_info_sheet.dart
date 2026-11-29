@@ -10,6 +10,9 @@ import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../screens/chat_screen.dart';
 import '../screens/repeater_hub_screen.dart';
+import '../services/prizm/prizm_auth.dart';
+import '../services/prizm/prizm_availability.dart';
+import '../utils/open_link.dart';
 import '../theme/mesh_theme.dart';
 import 'mesh_ui.dart';
 import 'repeater_login_dialog.dart';
@@ -277,6 +280,15 @@ void showNodeInfoSheet(
                     ),
                     const SizedBox(height: 16),
                     ...actions,
+                    if (PrizmAvailability.visible(sheetContext))
+                      OutlinedButton.icon(
+                        onPressed: () => openExternalLink(
+                          context,
+                          prizmNodeUrl(contact.publicKeyHex),
+                        ),
+                        icon: const Icon(Icons.open_in_new, size: 20),
+                        label: Text(l10n.hub_viewOnPrizm),
+                      ),
                   ],
                 ),
               ),

@@ -38,6 +38,7 @@ This copy is the NodakMesh fork; see [what NodakMesh changes](nodakmesh.md).
 23. [Performance Profiling](performance-profiling.md) - Contributor reference: frame and memory baselines, HTTP capture retention, and resetting diagnostic recordings
 24. [Chess](games.md) - Play and watch chess games on a channel: invites, challenges, time per move, and how moves are sent and checked
 25. [Prizm Observer](prizm-observer.md) - Share what your radio hears, with GPS, to NodakMesh Prizm coverage maps: sign-in, claiming, privacy zones, and what is shared
+26. [NodakMesh Hub](nodakmesh-hub.md) - The NodakMesh tab: network numbers and your nodes on Prizm, the set-up checklist, links, and repeater hardware, sharing and claims on Prizm
 
 ## App Overview
 

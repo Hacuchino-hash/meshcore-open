@@ -8774,4 +8774,402 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get prizm_indicatorPaused => 'Prizm observer: paused';
+
+  @override
+  String get nav_nodakmesh => 'NodakMesh';
+
+  @override
+  String get hub_title => 'NodakMesh';
+
+  @override
+  String get hub_tagline =>
+      'The MeshCore network for North Dakota and Minnesota';
+
+  @override
+  String get hub_refresh => 'Refresh';
+
+  @override
+  String get hub_network => 'Network';
+
+  @override
+  String get hub_statRepeaters => 'Repeaters this week';
+
+  @override
+  String get hub_statObservers => 'Observers now';
+
+  @override
+  String get hub_statPhones => 'Phones observing';
+
+  @override
+  String hub_updatedAgo(String ago) {
+    return 'Updated $ago';
+  }
+
+  @override
+  String hub_offlineFrom(String ago) {
+    return 'Offline. Numbers from $ago';
+  }
+
+  @override
+  String get hub_networkUnavailable =>
+      'Couldn\'t reach Prizm. Check your connection and pull to refresh.';
+
+  @override
+  String get hub_openMap => 'Prizm Map';
+
+  @override
+  String get hub_openMapSubtitle => 'Live coverage, nodes and packets';
+
+  @override
+  String get hub_yourNodes => 'Your nodes';
+
+  @override
+  String get hub_signInPrompt =>
+      'Sign in to Prizm to see the radio you claimed and the repeaters you maintain.';
+
+  @override
+  String get hub_noNodes =>
+      'Nothing claimed yet. Claim your radio in the Prizm observer, and repeaters you run from their admin screen.';
+
+  @override
+  String get hub_nodeRadio => 'Your radio';
+
+  @override
+  String get hub_nodeRepeater => 'Repeater you maintain';
+
+  @override
+  String hub_lastHeard(String ago) {
+    return 'Last heard $ago';
+  }
+
+  @override
+  String hub_downLastHeard(String ago) {
+    return 'Down: last heard $ago';
+  }
+
+  @override
+  String get hub_notHeardYet => 'Not heard by Prizm yet';
+
+  @override
+  String get hub_down => 'Down';
+
+  @override
+  String hub_batteryVolts(String volts) {
+    return '$volts V';
+  }
+
+  @override
+  String get hub_nodesStale =>
+      'Couldn\'t refresh. Showing the last known times.';
+
+  @override
+  String get hub_setupTitle => 'Set up for NodakMesh';
+
+  @override
+  String get hub_setupDescription =>
+      'Checked against your radio right now. Nothing changes until you tap.';
+
+  @override
+  String get hub_setupConnect => 'Connect your radio to check it';
+
+  @override
+  String get hub_checkPresetTitle => 'US Radio Preset';
+
+  @override
+  String get hub_checkPresetDone => '910.525 MHz, 62.5 kHz, SF7, CR 4/5';
+
+  @override
+  String hub_checkPresetTodo(String current) {
+    return 'NodakMesh uses 910.525 MHz, 62.5 kHz, SF7, CR 4/5. Now: $current';
+  }
+
+  @override
+  String get hub_checkPresetAction => 'Use preset';
+
+  @override
+  String get hub_checkChannelTitle => '#nodakmesh Channel';
+
+  @override
+  String get hub_checkChannelDone => 'Joined';
+
+  @override
+  String get hub_checkChannelTodo => 'Where NodakMesh members chat';
+
+  @override
+  String get hub_checkChannelAction => 'Join';
+
+  @override
+  String get hub_checkAdvertTitle => 'Flood Advert';
+
+  @override
+  String get hub_checkAdvertDone => 'Sent, so others can find your radio';
+
+  @override
+  String get hub_checkAdvertTodo => 'Let others on the mesh find your radio';
+
+  @override
+  String get hub_checkAdvertAction => 'Send';
+
+  @override
+  String get hub_checkObserverTitle => 'Prizm Observer';
+
+  @override
+  String get hub_checkObserverDone => 'Mapping coverage while you move';
+
+  @override
+  String get hub_checkObserverTodo => 'Optional: map coverage while you move';
+
+  @override
+  String get hub_checkObserverAction => 'Open';
+
+  @override
+  String get hub_checkWaiting => 'Waiting for the radio';
+
+  @override
+  String get hub_presetApplied => 'Radio set to the NodakMesh preset';
+
+  @override
+  String get hub_presetFailed => 'The radio didn\'t accept the preset';
+
+  @override
+  String get hub_channelJoined => 'Joined #nodakmesh';
+
+  @override
+  String get hub_advertSent => 'Flood advert sent';
+
+  @override
+  String get hub_links => 'Links';
+
+  @override
+  String get hub_linkGettingStarted => 'Getting Started';
+
+  @override
+  String get hub_linkGettingStartedSubtitle =>
+      'Set up your first MeshCore node';
+
+  @override
+  String get hub_linkDevices => 'Device Guide';
+
+  @override
+  String get hub_linkDevicesSubtitle => 'Which radio to get';
+
+  @override
+  String get hub_linkFirmware => 'Firmware Releases';
+
+  @override
+  String get hub_linkFirmwareSubtitle => 'What\'s new and what to run';
+
+  @override
+  String get hub_linkEvents => 'Events';
+
+  @override
+  String get hub_linkEventsSubtitle => 'Meetups and community events';
+
+  @override
+  String get hub_linkDiscord => 'Discord';
+
+  @override
+  String get hub_linkDiscordSubtitle => 'Chat with the community';
+
+  @override
+  String get hub_linkPrizm => 'Prizm';
+
+  @override
+  String get hub_linkPrizmSubtitle => 'The network dashboard';
+
+  @override
+  String get hub_linkFailed => 'Couldn\'t open the link';
+
+  @override
+  String get hub_setupPromptTitle => 'Set up for NodakMesh?';
+
+  @override
+  String get hub_setupPromptBody =>
+      'This radio isn\'t on the NodakMesh preset or #nodakmesh channel yet. Nothing changes until you tap.';
+
+  @override
+  String get hub_setupPromptAction => 'Set up';
+
+  @override
+  String get hub_viewOnPrizm => 'View on Prizm';
+
+  @override
+  String get hub_repeaterSection => 'Prizm';
+
+  @override
+  String get hub_hardware => 'Hardware';
+
+  @override
+  String get hub_firmware => 'Firmware';
+
+  @override
+  String get hub_detecting => 'Asking the repeater';
+
+  @override
+  String get hub_detectAgain => 'Read again';
+
+  @override
+  String get hub_shareToPrizm => 'Share to Prizm';
+
+  @override
+  String get hub_shareSignedOut =>
+      'Sign in to Prizm to share this repeater\'s hardware';
+
+  @override
+  String get hub_shareCanEdit =>
+      'Send the hardware and firmware to its Prizm profile';
+
+  @override
+  String get hub_shareShared => 'Prizm has the current hardware and firmware';
+
+  @override
+  String get hub_shareNothing => 'Waiting for the repeater to say what it is';
+
+  @override
+  String get hub_shareNotMaintainer =>
+      'Claim it on Prizm first to edit its profile';
+
+  @override
+  String get hub_shareLoading => 'Checking Prizm';
+
+  @override
+  String get hub_shareOffline => 'Couldn\'t reach Prizm';
+
+  @override
+  String get hub_shared => 'Shared with Prizm';
+
+  @override
+  String get hub_shareFailed => 'Couldn\'t share with Prizm. Try again later.';
+
+  @override
+  String get hub_shareForbidden =>
+      'Prizm says you don\'t maintain this repeater';
+
+  @override
+  String get hub_claimOnPrizm => 'Claim on Prizm';
+
+  @override
+  String get hub_claimOnPrizmSubtitle =>
+      'Prove you run it, so you can edit its Prizm profile';
+
+  @override
+  String get hub_restoringName => 'Putting the repeater\'s name back';
+
+  @override
+  String get hub_restoredName => 'The repeater\'s name is back';
+
+  @override
+  String get hub_restoreNeeded =>
+      'This repeater\'s name still has a Prizm claim code in it.';
+
+  @override
+  String get hub_restoreAction => 'Put the name back';
+
+  @override
+  String get claim_explain =>
+      'Prizm checks that you run this repeater by having it say a short code. The app adds the code to the repeater\'s name, sends one advert, and puts the name back as soon as Prizm hears it, or when you cancel. Nobody else can change the name, so that proves it\'s yours.';
+
+  @override
+  String get claim_start => 'Claim';
+
+  @override
+  String get claim_stepStart => 'Get a code from Prizm';
+
+  @override
+  String get claim_stepReadName => 'Read the repeater\'s name';
+
+  @override
+  String get claim_stepRename => 'Add the code to the name';
+
+  @override
+  String get claim_stepAdvert => 'Send one advert';
+
+  @override
+  String get claim_stepWait => 'Wait for an observer to hear it';
+
+  @override
+  String get claim_stepRestore => 'Put the name back';
+
+  @override
+  String get claim_stepShare => 'Share hardware and firmware';
+
+  @override
+  String claim_code(String code) {
+    return 'Code $code';
+  }
+
+  @override
+  String claim_tempName(String name) {
+    return 'For now: $name';
+  }
+
+  @override
+  String claim_waitLeft(String time) {
+    return 'Checking every 15 seconds, $time left';
+  }
+
+  @override
+  String get claim_done => 'You maintain this repeater on Prizm now.';
+
+  @override
+  String get claim_timedOut =>
+      'No observer has heard the advert yet, and the name is back. If an observer hears it later, the claim still goes through. You can also try again later.';
+
+  @override
+  String get claim_cancelled => 'Claim cancelled. The name is back.';
+
+  @override
+  String get claim_failSignedOut =>
+      'Your Prizm sign-in expired. Sign in again, then try again.';
+
+  @override
+  String get claim_failAlreadyMaintainer =>
+      'You already maintain this repeater, or it has the most maintainers Prizm allows.';
+
+  @override
+  String get claim_failTooManyToday =>
+      'That\'s the most claims Prizm allows in a day. Try again tomorrow.';
+
+  @override
+  String get claim_failNotRepeater =>
+      'Prizm doesn\'t list this node as a repeater or room yet. Wait until an observer has heard its advert, then try again.';
+
+  @override
+  String get claim_failNetwork =>
+      'Couldn\'t reach Prizm. Check your connection and try again.';
+
+  @override
+  String get claim_failNoReply =>
+      'The repeater didn\'t answer. Try again, or move closer.';
+
+  @override
+  String get claim_failNameRejected => 'The repeater refused the new name.';
+
+  @override
+  String get claim_failExpired => 'The code expired. Try again.';
+
+  @override
+  String get claim_restoreFailed =>
+      'The repeater didn\'t confirm its old name. The app tries again the next time you open this repeater.';
+
+  @override
+  String get claim_shareFailed =>
+      'Claimed, but the hardware wasn\'t shared. Use Share to Prizm.';
+
+  @override
+  String get hub_prizmUnknownBody =>
+      'Prizm is NodakMesh\'s network map for North Dakota and Minnesota. Check if it\'s available where you are.';
+
+  @override
+  String get hub_prizmCheck => 'Check my location';
+
+  @override
+  String get hub_prizmCheckNoLocation =>
+      'Couldn\'t tell where you are. Connect your radio if it has a position, or allow location.';
+
+  @override
+  String get hub_updatedJustNow => 'Updated just now';
+
+  @override
+  String get nav_nodakmeshShort => 'Hub';
 }

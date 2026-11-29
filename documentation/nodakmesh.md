@@ -40,6 +40,10 @@ The standard theme follows [nodakmesh.org](https://nodakmesh.org), using the col
 
 **Settings → About** shows the NodakMesh name and description, links to [nodakmesh.org](https://nodakmesh.org) and the [NodakMesh Discord](https://nodakmesh.org/discord), and the credit "Based on MeshCore Open by zjs81 and contributors (MIT License)", which links to the upstream repository. The upstream source, license and contributor links stay.
 
+## NodakMesh hub
+
+A fourth bottom-bar tab, **NodakMesh**, shows the network on Prizm, your claimed and maintained nodes, a set-up checklist (US preset, `#nodakmesh`, a flood advert, the Prizm observer) and nodakmesh.org links. Repeater screens read the board and firmware and can share them to Prizm or claim the repeater there. Prizm features show only in North Dakota and Minnesota. See [NodakMesh hub](nodakmesh-hub.md).
+
 ## Merging from upstream
 
 Most of the fork lives in files upstream rarely touches. When merging, watch these:
@@ -48,6 +52,7 @@ Most of the fork lives in files upstream rarely touches. When merging, watch the
 - `lib/models/custom_theme.dart` (the two MeshCore presets) and `lib/models/app_settings.dart` (default theme mode `dark`).
 - `lib/l10n/*.arb`: `appTitle`, `themes_default`, the notification-reply and battery strings, and the `nodakmesh_*` keys. Regenerate with `flutter gen-l10n`.
 - `pubspec.yaml`: the Archivo font entry and the `flutter_launcher_icons` block.
+- The hub's small edits to upstream files: the fourth destination in `lib/widgets/quick_switch_bar.dart`; `quickSwitchPage` in `lib/utils/main_navigation.dart`, which the quick-switch handlers in `contacts_screen.dart`, `channels_screen.dart`, `map_screen.dart` and `line_of_sight_map_screen.dart` now call; the set-up card in `channels_screen.dart`; `RepeaterPrizmSection` in `repeater_hub_screen.dart`; View on Prizm in `node_info_sheet.dart` and `chat_screen.dart`'s contact info; model and firmware under the radio name in `settings_screen.dart`; the `prefixStart` option of `RepeaterCommandService`.
 - Platform runners: display names in `AndroidManifest.xml`, `Info.plist` files, `MainMenu.xib`, `my_application.cc`, `main.cpp`, `Runner.rc`, `web/`.
 
 ## No store banner

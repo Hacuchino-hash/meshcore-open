@@ -267,6 +267,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           color: scheme.onSurface,
                         ),
                       ),
+                      // Model and firmware without opening the details.
+                      if (connector.manufacturerName != null ||
+                          connector.firmwareVersionString != null)
+                        Text(
+                          [
+                            ?connector.manufacturerName,
+                            ?connector.firmwareVersionString,
+                          ].join(' · '),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
                       const SizedBox(height: 4),
                       StatusChip(
                         label: connector.isConnected

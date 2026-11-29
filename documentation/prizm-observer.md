@@ -2,7 +2,7 @@
 
 The Prizm observer turns your phone and its connected MeshCore radio into a mobile observer for [NodakMesh Prizm](https://mqtt.nodakmesh.org). While you drive or walk, the app sends what your radio hears, tagged with your phone's GPS position, and Prizm builds coverage and noise-floor maps of North Dakota and Minnesota from it.
 
-Open it from **Settings → Prizm observer**. While it is switched on, a tower icon next to the radio indicators in the app bar shows its state: filled while uploading, outlined with a dot while paused. Tap it to open the observer.
+It is offered only in North Dakota and Minnesota (see [NodakMesh hub](nodakmesh-hub.md#prizm-only-in-north-dakota-and-minnesota)); someone already signed in keeps it when travelling. Open it from **Settings → Prizm observer**. While it is switched on, a tower icon next to the radio indicators in the app bar shows its state: filled while uploading, outlined with a dot while paused. Tap it to open the observer.
 
 ## Getting started
 
@@ -20,7 +20,7 @@ Uploading then runs whenever the claimed radio is connected, also with the scree
 | The whole packet, for public traffic: adverts, traces, paths, acks, control packets, and the Public and `#hashtag` channels you share | While uploading |
 | Only the routing header (header, region codes, path) for direct messages, logins, requests and every other channel. Never the content | While uploading |
 | Your radio's noise floor, airtime, packet counters, uptime and battery voltage, with the phone's position | Every 5 minutes |
-| Your radio's name, model, firmware version and radio settings | When you claim it or change its type |
+| Your radio's name, model, firmware version and radio settings | When you claim it, change its type, or its model or firmware changes |
 
 Never shared: message text, private channel keys, the radio's Bluetooth PIN, its private key, or anything heard while uploading is paused.
 
@@ -57,6 +57,10 @@ Packets heard while uploading but without an internet connection wait on the pho
 - If the app starts the radio's background service while it is in the background (an automatic reconnect), Android may withhold GPS until you open the app once.
 - Records still waiting for their next GPS fix (at most a few seconds) are lost if the app is closed.
 
+## Repeaters
+
+Repeater owners can claim their repeaters on Prizm from the repeater's admin screen and share its board and firmware; see [NodakMesh hub](nodakmesh-hub.md#repeaters-and-rooms).
+
 ## For contributors
 
 The server contract is `docs/prizm-app-contract.md` in the Prizm server repository; where this page and the contract disagree, the contract wins.
@@ -69,7 +73,8 @@ The server contract is `docs/prizm-app-contract.md` in the Prizm server reposito
 | Fix buffer, interpolation, sampling rate, upload gate | `lib/services/prizm/prizm_position.dart` |
 | Record, batch and RF sample JSON | `lib/services/prizm/prizm_wire.dart` |
 | PKCE sign-in, claim message check, broker token | `lib/services/prizm/prizm_auth.dart` |
-| HTTP endpoints | `lib/services/prizm/prizm_api_client.dart` |
+| HTTP endpoints (also the hub's repeater claims, profiles and public stats) | `lib/services/prizm/prizm_api_client.dart` |
+| ND/MN availability gate | `lib/services/prizm/prizm_availability.dart` |
 | MQTT 3.1.1 over WebSocket (publish only, QoS 1) | `lib/services/prizm/prizm_mqtt.dart` |
 | Persistent queue (SQLite; memory on the web) | `lib/services/prizm/prizm_upload_queue*.dart` |
 | Everything wired together | `lib/services/prizm/prizm_observer_service.dart` |
@@ -84,6 +89,7 @@ How it works:
 - **Gate**, in order: sharing switch, a fix at all, the server's GPS limits (accuracy 50 m, age 10 s, not 0,0), the ND/MN fence, privacy zones. A record that fails is not queued.
 - **Upload.** Records go straight into the SQLite queue, then out in batches of 200 (the server reads up to 500) to `meshcore/client/<pk>/packets` every 15 s or every 50 records, and are deleted only after the broker's PUBACK. RF samples go to `/rf` every 5 minutes and are never queued; fields the firmware doesn't report are left out, and a sample without `uptime_secs` is not sent.
 - **Broker.** `wss://mqtt.nodakmesh.org/` (from `/api/config/observer-join`), subprotocol `mqtt`, clean session, keepalive 60 s, client id `nodakmesh-app-<first 16 hex of the key>`. Username `v1_<PK>`; the password is a 24-hour token the radio signs, re-signed on a reconnect within 2 hours of expiry. A refused login waits 5 minutes; other failures back off from 2 s to 1 minute.
+- **Device updates.** Once claimed, a changed model or firmware (`model|version|build`, remembered per node in preferences) is sent again with `PUT /api/prizm/app/node`, once per change per app run.
 - **Claim.** `claim/start` returns the message; the app checks it is exactly `prizm-claim:v1:<this pk>:<digits>:<this nonce>` before the radio signs it, so a faulty server can't get the radio to sign anything else. A 409 keeps the nonce, so take-over resends the same signature with `takeOver: true`.
 - **Android.** The radio's foreground service gets the `location` type when the user is signed in, sharing is on and precise location is granted (Android 14 refuses the type without the permission), and is restarted with it when that changes while the app is in front. No background location permission is requested.
 
