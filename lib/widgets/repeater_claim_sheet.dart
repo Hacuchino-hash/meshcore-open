@@ -44,6 +44,11 @@ class RepeaterClaimSheet extends StatelessWidget {
         final media = MediaQuery.of(context);
         return PopScope(
           canPop: !flow.running,
+          // While it runs, back and the header's close button cancel: the
+          // name goes back first, then the sheet can close.
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop && flow.running) flow.cancel();
+          },
           child: Padding(
             padding: EdgeInsets.only(
               bottom: media.viewPadding.bottom + media.viewInsets.bottom,
@@ -188,14 +193,24 @@ class _StepRow extends StatelessWidget {
           child: CircularProgressIndicator(strokeWidth: 2),
         ),
       ),
-      ClaimStepState.done => Icon(Icons.check_circle, color: scheme.primary),
-      ClaimStepState.failed => Icon(Icons.error_outline, color: scheme.error),
+      ClaimStepState.done => Icon(
+        Icons.check_circle,
+        color: scheme.primary,
+        size: 24,
+      ),
+      ClaimStepState.failed => Icon(
+        Icons.error_outline,
+        color: scheme.error,
+        size: 24,
+      ),
       ClaimStepState.skipped => Icon(
         Icons.remove_circle_outline,
+        size: 24,
         color: scheme.outline,
       ),
       ClaimStepState.pending => Icon(
         Icons.radio_button_unchecked,
+        size: 24,
         color: scheme.onSurfaceVariant,
       ),
     };

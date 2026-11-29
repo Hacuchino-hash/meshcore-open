@@ -201,9 +201,14 @@ class _StatsAge extends StatelessWidget {
     }
     if (stats == null) return const SizedBox.shrink();
     final l10n = context.l10n;
+    final age = hub.now().difference(stats.fetchedAt);
     final ago = prizmAgo(l10n, stats.fetchedAt, hub.now());
     return Text(
-      hub.networkFailed ? l10n.hub_offlineFrom(ago) : l10n.hub_updatedAgo(ago),
+      hub.networkFailed
+          ? l10n.hub_offlineFrom(ago)
+          : age.inMinutes < 1
+          ? l10n.hub_updatedJustNow
+          : l10n.hub_updatedAgo(ago),
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: hub.networkFailed ? scheme.tertiary : scheme.onSurfaceVariant,
       ),
@@ -235,42 +240,33 @@ class _NetworkCard extends StatelessWidget {
         onRetry: () => unawaited(hub.refreshNetwork(force: true)),
       );
     }
-    final tiles = [
-      StatTile(
-        icon: Icons.cell_tower,
-        label: l10n.hub_statRepeaters,
-        value: '${stats.repeaters}',
-      ),
-      StatTile(
-        icon: Icons.sensors,
-        label: l10n.hub_statObservers,
-        value: '${stats.observersNow}',
-      ),
+    final metrics = [
+      (Icons.cell_tower, l10n.hub_statRepeaters, stats.repeaters),
+      (Icons.sensors, l10n.hub_statObservers, stats.observersNow),
       if (stats.phonesNow != null)
-        StatTile(
-          icon: Icons.smartphone,
-          label: l10n.hub_statPhones,
-          value: '${stats.phonesNow}',
-        ),
+        (Icons.smartphone, l10n.hub_statPhones, stats.phonesNow!),
     ];
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              // Three across when there is room; otherwise they wrap.
-              final columns = constraints.maxWidth >= 360 ? tiles.length : 2;
-              final width =
-                  (constraints.maxWidth - 8 * (columns - 1)) / columns;
-              return Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final tile in tiles) SizedBox(width: width, child: tile),
+        // One card, one column per number; labels wrap between words.
+        MeshCard(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < metrics.length; i++) ...[
+                  if (i > 0) const VerticalDivider(width: 1),
+                  Expanded(
+                    child: _Metric(
+                      icon: metrics[i].$1,
+                      label: metrics[i].$2,
+                      value: metrics[i].$3,
+                    ),
+                  ),
                 ],
-              );
-            },
+              ],
+            ),
           ),
         ),
         MeshCard(
@@ -284,6 +280,48 @@ class _NetworkCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _Metric extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final int value;
+
+  const _Metric({required this.icon, required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Semantics(
+      container: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 20, color: scheme.primary),
+            const SizedBox(height: 6),
+            Text(
+              '$value',
+              style: MeshTheme.mono(
+                fontSize: 24,
+                fontWeight: FontWeight.w600,
+                color: scheme.onSurface,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -437,9 +475,16 @@ class _NodeRow extends StatelessWidget {
       icon: icon,
       title: title,
       subtitle: '$kind\n${_subtitle(l10n, status, now, canBeDown)}',
-      trailing: down
-          ? StatusChip(label: l10n.hub_down, color: scheme.error)
-          : null,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (down) ...[
+            StatusChip(label: l10n.hub_down, color: scheme.error),
+            const SizedBox(width: 8),
+          ],
+          const Icon(Icons.open_in_new, size: 20),
+        ],
+      ),
       onTap: () => unawaited(openExternalLink(context, prizmNodeUrl(pk))),
     );
   }

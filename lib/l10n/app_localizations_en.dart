@@ -8756,7 +8756,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hub_batteryVolts(String volts) {
-    return '$volts V';
+    return '$volts V';
   }
 
   @override
@@ -9067,4 +9067,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hub_prizmCheckNoLocation =>
       'Couldn\'t tell where you are. Connect your radio if it has a position, or allow location.';
+
+  @override
+  String get hub_updatedJustNow => 'Updated just now';
 }

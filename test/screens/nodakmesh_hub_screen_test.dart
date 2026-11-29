@@ -234,7 +234,7 @@ void main() {
     // Four days is down, and only that row says so.
     expect(find.textContaining('Down: last heard 4d ago'), findsOneWidget);
     expect(find.text(_l10n.hub_down), findsOneWidget);
-    expect(find.textContaining('3.99 V'), findsNWidgets(3));
+    expect(find.textContaining('3.99\u00a0V'), findsNWidgets(3));
     expect(find.text(_l10n.hub_signInPrompt), findsNothing);
   });
 

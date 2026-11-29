@@ -229,6 +229,8 @@ void main() {
       },
     );
     expect(await f.run(), ClaimOutcome.cancelled);
+    expect(f.state(ClaimStep.wait), ClaimStepState.skipped);
+    expect(f.state(ClaimStep.restore), ClaimStepState.done);
     expect(cli.name, 'Tower');
     expect(cli.sent.sublist(cli.sent.length - 2), ['set name Tower', 'advert']);
     expect(api.cancelCount, 1);

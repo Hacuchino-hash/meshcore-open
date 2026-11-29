@@ -485,6 +485,11 @@ class RepeaterClaimFlow extends ChangeNotifier {
   }
 
   Future<ClaimOutcome> _finishCancelled(PendingNameRestore? restore) async {
+    for (final step in ClaimStep.values) {
+      if (_steps[step] == ClaimStepState.running) {
+        _steps[step] = ClaimStepState.skipped;
+      }
+    }
     await _restore(restore);
     if (code != null) {
       // Cancelling on Prizm also ends maintainership, so look first.

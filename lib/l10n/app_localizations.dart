@@ -14797,7 +14797,7 @@ abstract class AppLocalizations {
   /// No description provided for @hub_batteryVolts.
   ///
   /// In en, this message translates to:
-  /// **'{volts} V'**
+  /// **'{volts} V'**
   String hub_batteryVolts(String volts);
 
   /// No description provided for @hub_nodesStale.
@@ -15357,6 +15357,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t tell where you are. Connect your radio if it has a position, or allow location.'**
   String get hub_prizmCheckNoLocation;
+
+  /// No description provided for @hub_updatedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated just now'**
+  String get hub_updatedJustNow;
 }
 
 class _AppLocalizationsDelegate

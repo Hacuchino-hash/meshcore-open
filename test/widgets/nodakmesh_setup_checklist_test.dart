@@ -108,11 +108,7 @@ Future<(FakeRadio, NodakMeshHubService, PrizmObserverService)> _setup(
     queue: MemoryPrizmUploadQueue(),
     settings: PrizmSettings(prefs),
   );
-  final hub = NodakMeshHubService(
-    connector: radio,
-    prizm: prizm,
-    prefs: prefs,
-  );
+  final hub = NodakMeshHubService(connector: radio, prizm: prizm, prefs: prefs);
   return (radio, hub, prizm);
 }
 
@@ -161,7 +157,9 @@ void main() {
 
     expect(find.text(_l10n.hub_setupPromptTitle), findsOneWidget);
     expect(
-      find.text(_l10n.hub_checkPresetTodo('910.525 MHz, 250 kHz, SF11, CR 4/5')),
+      find.text(
+        _l10n.hub_checkPresetTodo('910.525 MHz, 250 kHz, SF11, CR 4/5'),
+      ),
       findsOneWidget,
     );
     expect(find.text(_l10n.hub_checkChannelTodo), findsOneWidget);

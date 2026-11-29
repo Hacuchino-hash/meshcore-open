@@ -5059,7 +5059,7 @@
   "@hub_downLastHeard": {"placeholders": {"ago": {"type": "String"}}},
   "hub_notHeardYet": "Not heard by Prizm yet",
   "hub_down": "Down",
-  "hub_batteryVolts": "{volts} V",
+  "hub_batteryVolts": "{volts}\u00a0V",
   "@hub_batteryVolts": {"placeholders": {"volts": {"type": "String"}}},
   "hub_nodesStale": "Couldn't refresh. Showing the last known times.",
   "hub_setupTitle": "Set up for NodakMesh",
@@ -5157,5 +5157,6 @@
   "claim_shareFailed": "Claimed, but the hardware wasn't shared. Use Share to Prizm.",
   "hub_prizmUnknownBody": "Prizm is NodakMesh's network map for North Dakota and Minnesota. Check if it's available where you are.",
   "hub_prizmCheck": "Check my location",
-  "hub_prizmCheckNoLocation": "Couldn't tell where you are. Connect your radio if it has a position, or allow location."
+  "hub_prizmCheckNoLocation": "Couldn't tell where you are. Connect your radio if it has a position, or allow location.",
+  "hub_updatedJustNow": "Updated just now"
 }
