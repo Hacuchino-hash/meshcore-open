@@ -264,7 +264,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "cs": [
@@ -532,7 +533,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "de": [
@@ -800,7 +802,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "es": [
@@ -1068,7 +1071,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "fr": [
@@ -1336,7 +1340,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "hu": [
@@ -1604,7 +1609,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "it": [
@@ -1872,7 +1878,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "ja": [
@@ -2140,7 +2147,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "ko": [
@@ -2408,7 +2416,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "nl": [
@@ -2676,7 +2685,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "pl": [
@@ -2944,7 +2954,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "pt": [
@@ -3212,7 +3223,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "pt_PT": [
@@ -3480,7 +3492,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "ru": [
@@ -3748,7 +3761,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "sk": [
@@ -4016,7 +4030,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "sl": [
@@ -4284,7 +4299,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "sv": [
@@ -4552,7 +4568,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "uk": [
@@ -4820,7 +4837,8 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ],
 
   "zh": [
@@ -5088,6 +5106,7 @@
     "hub_prizmUnknownBody",
     "hub_prizmCheck",
     "hub_prizmCheckNoLocation",
-    "hub_updatedJustNow"
+    "hub_updatedJustNow",
+    "nav_nodakmeshShort"
   ]
 }

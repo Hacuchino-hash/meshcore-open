@@ -22,6 +22,8 @@ The QuickSwitchBar is a Material 3 `NavigationBar` with a frosted-glass visual t
 | 2 | Map | Map | MapScreen |
 | 3 | NodakMesh logo | NodakMesh | NodakMeshHubScreen ([NodakMesh hub](nodakmesh-hub.md)) |
 
+On a phone too narrow for "NodakMesh" on one line (measured against its slot, including the system text size), the tab reads **Hub**, so no label breaks mid-word. `QuickSwitchBar.destinationCount` sets the slot width; bump it with a new tab.
+
 `quickSwitchPage(index)` in `lib/utils/main_navigation.dart` maps each index to its screen, and every main screen's quick-switch handler uses it, so a new tab is one destination in `QuickSwitchBar` plus one entry there.
 
 Tapping a tab replaces the current screen with a subtle fade + slight horizontal nudge transition (220ms forward, 200ms reverse). The back button is suppressed on all main screens — navigation between them is flat, not stacked. All icons use outline variants (`people_outline`, `tag`, `map_outlined`) following Material 3 conventions.

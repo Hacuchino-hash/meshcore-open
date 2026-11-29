@@ -8829,4 +8829,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hub_updatedJustNow => 'Updated just now';
+
+  @override
+  String get nav_nodakmeshShort => 'Hub';
 }

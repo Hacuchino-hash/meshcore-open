@@ -1,6 +1,6 @@
 # NodakMesh Hub
 
-The **NodakMesh** tab (the fourth button in the bottom bar, with the NodakMesh logo) brings the community into the app: the network at a glance, your nodes on [Prizm](https://mqtt.nodakmesh.org), a set-up checklist for your radio, and links to [nodakmesh.org](https://nodakmesh.org). Repeater and contact screens gain hardware detection, **Share to Prizm**, **Claim on Prizm** and **View on Prizm**.
+The **NodakMesh** tab (the fourth button in the bottom bar, with the NodakMesh logo; labelled **Hub** on phones too narrow for the full name) brings the community into the app: the network at a glance, your nodes on [Prizm](https://mqtt.nodakmesh.org), a set-up checklist for your radio, and links to [nodakmesh.org](https://nodakmesh.org). Repeater and contact screens gain hardware detection, **Share to Prizm**, **Claim on Prizm** and **View on Prizm**.
 
 ## Prizm only in North Dakota and Minnesota
 
@@ -90,5 +90,6 @@ Server endpoints (contract: `docs/prizm-app-contract.md` in the Prizm repository
 | Claim | `POST`, `GET`, `DELETE /api/prizm/app/repeaters/<pk>/claim`; success is `status: "verified"`, 404 means no claim. `DELETE` also ends maintainership, so the app calls it only after checking the claim is still waiting |
 | Profile | `GET /api/prizm/app/repeaters/<pk>/profile` (`canEdit`); `PUT` with only the fields to change (`putRepeaterProfile`), each at most 60 characters |
 | Maintained repeaters | `GET /api/prizm/me` → `user.maintains` |
+| Antennas (client only, for the antenna picker) | `GET /api/prizm/antennas/catalog` (public; store the catalog `name`), `GET`/`PUT /api/prizm/app/node/<pk>/profile` (`antenna`, `gainDbi`, `heightFt`, `changedOn`; missing fields kept), and `putRepeaterProfile` with the same fields for repeaters |
 
 Name limits come from the firmware: `node_name[32]` in `CommonCLI.h`, `isValidName` and `set name` in `CommonCLI.cpp`.

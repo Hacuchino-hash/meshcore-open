@@ -9168,6 +9168,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hub_updatedJustNow => 'Updated just now';
+
+  @override
+  String get nav_nodakmeshShort => 'Hub';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).

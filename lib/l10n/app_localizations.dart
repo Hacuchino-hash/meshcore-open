@@ -15363,6 +15363,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updated just now'**
   String get hub_updatedJustNow;
+
+  /// No description provided for @nav_nodakmeshShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub'**
+  String get nav_nodakmeshShort;
 }
 
 class _AppLocalizationsDelegate

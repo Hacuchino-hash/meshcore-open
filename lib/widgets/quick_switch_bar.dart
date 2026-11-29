@@ -47,6 +47,56 @@ class QuickSwitchBar extends StatelessWidget {
         : colorScheme.onSurfaceVariant;
     final indicator = highContrast ? MapPalette.selected : colorScheme.primary;
 
+    return LayoutBuilder(
+      builder: (context, constraints) => _buildBar(
+        context,
+        constraints.maxWidth,
+        labelStyle: labelStyle,
+        background: background,
+        highContrast: highContrast,
+        indicator: indicator,
+        selectedIconColor: selectedIconColor,
+        selectedLabelColor: selectedLabelColor,
+        unselectedColor: unselectedColor,
+      ),
+    );
+  }
+
+  /// How many destinations the bar shows. A new tab adds its destination
+  /// below and bumps this.
+  static const int destinationCount = 4;
+
+  /// "NodakMesh" when it fits its slot on one line, else the short "Hub", so
+  /// a label never breaks mid-word on narrow phones.
+  static String _hubLabel(BuildContext context, double width, TextStyle style) {
+    final full = context.l10n.nav_nodakmesh;
+    final painter = TextPainter(
+      text: TextSpan(
+        text: full,
+        style: style.copyWith(fontWeight: FontWeight.w700),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    // NavigationBar leaves a few pixels of padding either side of a label.
+    final fits = painter.width <= width / destinationCount - 8;
+    painter.dispose();
+    return fits ? full : context.l10n.nav_nodakmeshShort;
+  }
+
+  Widget _buildBar(
+    BuildContext context,
+    double width, {
+    required TextStyle labelStyle,
+    required Color background,
+    required bool highContrast,
+    required Color indicator,
+    required Color selectedIconColor,
+    required Color selectedLabelColor,
+    required Color unselectedColor,
+  }) {
+    final colorScheme = Theme.of(context).colorScheme;
     return SizedBox(
       width: double.infinity,
       child: ClipRRect(
@@ -133,7 +183,7 @@ class QuickSwitchBar extends StatelessWidget {
                   NavigationDestination(
                     icon: const NodakMeshLogoIcon(),
                     selectedIcon: const NodakMeshLogoIcon(),
-                    label: context.l10n.nav_nodakmesh,
+                    label: _hubLabel(context, width, labelStyle),
                   ),
                 ],
               ),

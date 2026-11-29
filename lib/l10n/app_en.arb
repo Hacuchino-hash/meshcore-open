@@ -5158,5 +5158,6 @@
   "hub_prizmUnknownBody": "Prizm is NodakMesh's network map for North Dakota and Minnesota. Check if it's available where you are.",
   "hub_prizmCheck": "Check my location",
   "hub_prizmCheckNoLocation": "Couldn't tell where you are. Connect your radio if it has a position, or allow location.",
-  "hub_updatedJustNow": "Updated just now"
+  "hub_updatedJustNow": "Updated just now",
+  "nav_nodakmeshShort": "Hub"
 }
