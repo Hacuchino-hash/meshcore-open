@@ -17,6 +17,7 @@ class PrizmSettings {
   static const _kSentDay = 'prizm_sent_day';
   static const _kSentCount = 'prizm_sent_count';
   static const _kLastUpload = 'prizm_last_upload';
+  static const _kReportedDevice = 'prizm_reported_device';
 
   final SharedPreferences _prefs;
 
@@ -60,6 +61,27 @@ class PrizmSettings {
   Map<String, String> _nodeTypes() {
     try {
       final decoded = jsonDecode(_prefs.getString(_kNodeTypes) ?? '{}') as Map;
+      return {
+        for (final e in decoded.entries)
+          if (e.value is String) e.key as String: e.value as String,
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+
+  /// The model and firmware last sent to Prizm for a claimed node, as
+  /// `model|version|build`.
+  String? reportedDevice(String pk) => _stringMap(_kReportedDevice)[pk];
+
+  Future<void> setReportedDevice(String pk, String signature) {
+    final map = _stringMap(_kReportedDevice)..[pk.toLowerCase()] = signature;
+    return _prefs.setString(_kReportedDevice, jsonEncode(map));
+  }
+
+  Map<String, String> _stringMap(String key) {
+    try {
+      final decoded = jsonDecode(_prefs.getString(key) ?? '{}') as Map;
       return {
         for (final e in decoded.entries)
           if (e.value is String) e.key as String: e.value as String,

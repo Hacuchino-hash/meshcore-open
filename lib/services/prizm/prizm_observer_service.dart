@@ -117,6 +117,9 @@ class PrizmObserverService extends ChangeNotifier {
   StreamSubscription<Uri>? _linkSub;
 
   final Map<String, PrizmClaimedNode> _claimed = {};
+  List<PrizmMaintainedNode> _maintained = const [];
+  bool _reportingDevice = false;
+  final Set<String> _deviceReportTried = {};
   PrizmClaimState _claimState = PrizmClaimState.unknown;
   String? _meCheckedForPk;
   bool _claimBusy = false;
@@ -183,6 +186,12 @@ class PrizmObserverService extends ChangeNotifier {
   String? get claimMessage => _claimMessage;
   PrizmClaimedNode? get claimedNode => _claimed[nodePk];
   List<PrizmClaimedNode> get claimedNodes => _claimed.values.toList();
+
+  /// Repeaters and rooms this user maintains on Prizm.
+  List<PrizmMaintainedNode> get maintainedNodes => _maintained;
+
+  /// The Prizm client, for public calls that need no sign-in.
+  PrizmApiClient get api => _api;
   PrizmLocationAccess get locationAccess => _access;
   bool get isActive => _active;
   PrizmBrokerState get brokerState => _brokerState;
@@ -386,6 +395,7 @@ class PrizmObserverService extends ChangeNotifier {
     _session = null;
     _sessionExpired = expired;
     _claimed.clear();
+    _maintained = const [];
     _claimState = PrizmClaimState.unknown;
     _meCheckedForPk = null;
     _pendingClaim = null;
@@ -401,6 +411,13 @@ class PrizmObserverService extends ChangeNotifier {
       appLogger.warn('Prizm: secure storage failed: $e', tag: 'Prizm');
     }
   }
+
+  /// Runs [call] with this sign-in's client and token. Like every Prizm call
+  /// in the app, a 401 signs out and asks the user to sign in again; without
+  /// a sign-in it throws [PrizmUnauthorizedException].
+  Future<T> authed<T>(
+    Future<T> Function(PrizmApiClient api, String token) call,
+  ) => _authed((token) => call(_api, token));
 
   /// Runs [call] with the session token; a 401 signs out and asks the user
   /// to sign in again.
@@ -433,8 +450,10 @@ class PrizmObserverService extends ChangeNotifier {
       _claimed
         ..clear()
         ..addEntries(me.nodes.map((n) => MapEntry(n.pk, n)));
+      _maintained = me.maintains;
       _meCheckedForPk = pk;
       _updateClaimState();
+      unawaited(_reportDeviceIfChanged());
     } on PrizmUnauthorizedException {
       return;
     } catch (e) {
@@ -482,6 +501,54 @@ class PrizmObserverService extends ChangeNotifier {
       'clientRepeat': ?c.clientRepeat,
       if (c.supportsPathHashMode) 'pathHashMode': c.pathHashByteWidth - 1,
     };
+  }
+
+  /// `model|version|build` of the connected radio, or null before the
+  /// radio has said what it is.
+  String? get _deviceSignature {
+    final c = _connector;
+    if (c.manufacturerName == null && c.firmwareVersionString == null) {
+      return null;
+    }
+    return '${c.manufacturerName ?? ''}|${c.firmwareVersionString ?? ''}|'
+        '${c.firmwareBuildDate ?? ''}';
+  }
+
+  /// Quietly sends the claimed radio's device info again when its model or
+  /// firmware changed since the last report (a firmware update, or a key
+  /// moved to new hardware). Tried once per change per app run.
+  Future<void> _reportDeviceIfChanged() async {
+    final pk = nodePk;
+    final signature = _deviceSignature;
+    if (pk == null ||
+        signature == null ||
+        _reportingDevice ||
+        _claimBusy ||
+        _claimState != PrizmClaimState.claimed ||
+        _settings.reportedDevice(pk) == signature ||
+        !_deviceReportTried.add('$pk|$signature')) {
+      return;
+    }
+    _reportingDevice = true;
+    try {
+      await _authed(
+        (t) => _api.updateNode(
+          t,
+          pk: pk,
+          nodeType: nodeType,
+          device: deviceInfo(),
+        ),
+      );
+      await _settings.setReportedDevice(pk, signature);
+      appLogger.info(
+        'Prizm: sent the radio\'s new model or firmware',
+        tag: 'Prizm',
+      );
+    } catch (e) {
+      appLogger.warn('Prizm device update failed: $e', tag: 'Prizm');
+    } finally {
+      _reportingDevice = false;
+    }
   }
 
   /// Claims the connected radio: the server sends a message, the radio
@@ -573,6 +640,10 @@ class PrizmObserverService extends ChangeNotifier {
       case PrizmClaimStatus.claimed:
         _pendingClaim = null;
         await _settings.setNodeType(pending.pk, pending.nodeType);
+        final signature = _deviceSignature;
+        if (signature != null) {
+          await _settings.setReportedDevice(pending.pk, signature);
+        }
         _claimed[pending.pk] = PrizmClaimedNode(
           pk: pending.pk,
           name: _connector.selfName ?? '',
@@ -741,6 +812,7 @@ class PrizmObserverService extends ChangeNotifier {
     _updateClaimState();
     _sync();
     if (before != _claimState) notifyListeners();
+    unawaited(_reportDeviceIfChanged());
   }
 
   bool get _shouldRun =>
@@ -1120,6 +1192,7 @@ class PrizmObserverService extends ChangeNotifier {
     bool? sessionExpired,
     PrizmClaimState? claimState,
     List<PrizmClaimedNode>? claimed,
+    List<PrizmMaintainedNode>? maintained,
     PrizmLocationAccess? access,
     PrizmBrokerState? brokerState,
     PrizmPauseReason? gateReason,
@@ -1139,6 +1212,7 @@ class PrizmObserverService extends ChangeNotifier {
         ..clear()
         ..addEntries(claimed.map((n) => MapEntry(n.pk, n)));
     }
+    if (maintained != null) _maintained = maintained;
     if (access != null) _access = access;
     if (brokerState != null) _brokerState = brokerState;
     _gateReason = gateReason;

@@ -71,6 +71,151 @@ class PrizmClaimedNode {
   });
 }
 
+/// A repeater or room this user maintains, from `GET /api/prizm/me`
+/// (`user.maintains`).
+class PrizmMaintainedNode {
+  final String pk;
+  final String name;
+
+  const PrizmMaintainedNode({required this.pk, required this.name});
+}
+
+/// A mesh-proof repeater claim (`/api/prizm/app/repeaters/<pk>/claim`).
+class PrizmRepeaterClaim {
+  /// The code that goes into the repeater's name, e.g. `PZ7K3Q`. Empty once
+  /// verified.
+  final String code;
+  final DateTime? expiresAt;
+
+  /// `waiting`, `verified` (the server's word; `claimed` is accepted too) or
+  /// `none` when the server has no claim in progress.
+  final String status;
+
+  const PrizmRepeaterClaim({
+    this.code = '',
+    this.expiresAt,
+    required this.status,
+  });
+
+  bool get verified => status == 'verified' || status == 'claimed';
+  bool get waiting => status == 'waiting';
+}
+
+/// A repeater's Prizm profile, as far as the app uses it.
+class PrizmRepeaterProfile {
+  final String hardware;
+  final String firmware;
+  final String hardwareSource;
+  final DateTime? hardwareAt;
+
+  /// The signed-in user may change it (a maintainer or a Prizm admin).
+  final bool canEdit;
+  final bool maintainer;
+  final List<String> maintainers;
+  final PrizmRepeaterClaim? claim;
+
+  const PrizmRepeaterProfile({
+    this.hardware = '',
+    this.firmware = '',
+    this.hardwareSource = '',
+    this.hardwareAt,
+    this.canEdit = false,
+    this.maintainer = false,
+    this.maintainers = const [],
+    this.claim,
+  });
+}
+
+/// What Prizm last heard from one node (public node API).
+class PrizmNodeStatus {
+  final String pk;
+  final String name;
+  final String role;
+  final DateTime? lastHeard;
+  final int? batteryMv;
+  final DateTime? batteryAt;
+
+  const PrizmNodeStatus({
+    required this.pk,
+    this.name = '',
+    this.role = '',
+    this.lastHeard,
+    this.batteryMv,
+    this.batteryAt,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'pk': pk,
+    'name': name,
+    'role': role,
+    'lastHeard': ?lastHeard?.toUtc().toIso8601String(),
+    'batteryMv': ?batteryMv,
+    'batteryAt': ?batteryAt?.toUtc().toIso8601String(),
+  };
+
+  static PrizmNodeStatus? fromJson(Object? json) {
+    if (json is! Map || json['pk'] is! String) return null;
+    return PrizmNodeStatus(
+      pk: json['pk'] as String,
+      name: json['name'] is String ? json['name'] as String : '',
+      role: json['role'] is String ? json['role'] as String : '',
+      lastHeard: PrizmApiClient._time(json['lastHeard']),
+      batteryMv: json['batteryMv'] is int ? json['batteryMv'] as int : null,
+      batteryAt: PrizmApiClient._time(json['batteryAt']),
+    );
+  }
+}
+
+/// Network numbers for the NodakMesh hub, from Prizm's public API.
+class PrizmNetworkStats {
+  /// Repeaters and rooms heard in the last 7 days (`/api/stats` counts).
+  final int repeaters;
+  final int rooms;
+  final int companions;
+
+  /// Fixed observers that reported in the last hour.
+  final int observersNow;
+
+  /// Phones running the Prizm observer right now.
+  final int? phonesNow;
+  final DateTime fetchedAt;
+
+  const PrizmNetworkStats({
+    required this.repeaters,
+    required this.rooms,
+    required this.companions,
+    required this.observersNow,
+    required this.fetchedAt,
+    this.phonesNow,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'repeaters': repeaters,
+    'rooms': rooms,
+    'companions': companions,
+    'observersNow': observersNow,
+    'phonesNow': ?phonesNow,
+    'fetchedAt': fetchedAt.millisecondsSinceEpoch,
+  };
+
+  static PrizmNetworkStats? fromJson(Object? json) {
+    if (json is! Map) return null;
+    int? n(String key) => json[key] is int ? json[key] as int : null;
+    final at = n('fetchedAt');
+    final repeaters = n('repeaters');
+    final observers = n('observersNow');
+    if (at == null || repeaters == null || observers == null) return null;
+    return PrizmNetworkStats(
+      repeaters: repeaters,
+      rooms: n('rooms') ?? 0,
+      companions: n('companions') ?? 0,
+      observersNow: observers,
+      phonesNow: n('phonesNow'),
+      fetchedAt: DateTime.fromMillisecondsSinceEpoch(at),
+    );
+  }
+}
+
 class PrizmClaimChallenge {
   final String nonce;
   final String message;
@@ -159,6 +304,13 @@ class PrizmApiClient {
     );
   }
 
+  /// A time sent as unix seconds, unix milliseconds or RFC 3339.
+  static DateTime? _time(Object? value) {
+    if (value is num) return _unix(value, DateTime(0));
+    if (value is String) return DateTime.tryParse(value)?.toLocal();
+    return null;
+  }
+
   static DateTime _unix(Object? value, DateTime fallback) {
     if (value is! num) return fallback;
     final ms = value > 1e11 ? value.toInt() : (value * 1000).toInt();
@@ -193,11 +345,31 @@ class PrizmApiClient {
 
   /// `GET /api/prizm/me`: the user's claimed nodes. A response without a
   /// user means the token is no longer valid.
-  Future<({String name, List<PrizmClaimedNode> nodes})> me(String token) async {
+  Future<
+    ({
+      String name,
+      List<PrizmClaimedNode> nodes,
+      List<PrizmMaintainedNode> maintains,
+    })
+  >
+  me(String token) async {
     final response = await _send('GET', '/api/prizm/me', token: token);
     if (response.statusCode != 200) throw _error(response);
     final user = _json(response)['user'];
     if (user is! Map) throw const PrizmUnauthorizedException();
+    final maintains = <PrizmMaintainedNode>[];
+    final maintained = user['maintains'];
+    if (maintained is List) {
+      for (final m in maintained) {
+        if (m is! Map || m['pk'] is! String) continue;
+        maintains.add(
+          PrizmMaintainedNode(
+            pk: (m['pk'] as String).toLowerCase(),
+            name: m['name'] is String ? m['name'] as String : '',
+          ),
+        );
+      }
+    }
     final nodes = <PrizmClaimedNode>[];
     final list = user['nodes'];
     if (list is List) {
@@ -218,6 +390,7 @@ class PrizmApiClient {
     return (
       name: user['name'] is String ? user['name'] as String : '',
       nodes: nodes,
+      maintains: maintains,
     );
   }
 
@@ -328,6 +501,201 @@ class PrizmApiClient {
     try {
       await _send('POST', '/api/prizm/app/logout', token: token);
     } catch (_) {}
+  }
+
+  // ---- Repeater claims and profiles (mesh proof) ----
+
+  static String _repeaterPath(String pk, String what) =>
+      '/api/prizm/app/repeaters/${pk.toLowerCase()}/$what';
+
+  static PrizmRepeaterClaim _claimFrom(Map<String, dynamic> json) =>
+      PrizmRepeaterClaim(
+        code: json['code'] is String ? json['code'] as String : '',
+        expiresAt: _time(json['expires']),
+        status: json['status'] is String ? json['status'] as String : '',
+      );
+
+  /// `POST .../claim`: starts a claim and returns the code for the name.
+  /// Errors keep their status: 409 already a maintainer or too many
+  /// maintainers, 429 too many claims today, 400 not a repeater or room.
+  Future<PrizmRepeaterClaim> repeaterClaimStart(String token, String pk) async {
+    final response = await _send(
+      'POST',
+      _repeaterPath(pk, 'claim'),
+      token: token,
+    );
+    if (response.statusCode != 200) throw _error(response);
+    final claim = _claimFrom(_json(response));
+    if (!claim.verified && claim.code.isEmpty) {
+      throw const PrizmApiException(200, null);
+    }
+    return claim;
+  }
+
+  /// `GET .../claim`: whether an observer heard the code yet. A 404 means
+  /// no claim is in progress (`status: none`).
+  Future<PrizmRepeaterClaim> repeaterClaimCheck(String token, String pk) async {
+    final response = await _send(
+      'GET',
+      _repeaterPath(pk, 'claim'),
+      token: token,
+    );
+    if (response.statusCode == 404) {
+      return const PrizmRepeaterClaim(status: 'none');
+    }
+    if (response.statusCode != 200) throw _error(response);
+    return _claimFrom(_json(response));
+  }
+
+  /// `DELETE .../claim`: cancels a claim in progress. The server also ends
+  /// maintainership with this call, so only use it while the claim is still
+  /// waiting.
+  Future<void> repeaterClaimCancel(String token, String pk) async {
+    final response = await _send(
+      'DELETE',
+      _repeaterPath(pk, 'claim'),
+      token: token,
+    );
+    if (response.statusCode != 200) throw _error(response);
+  }
+
+  /// `GET .../profile`: the profile and whether this user may edit it.
+  Future<PrizmRepeaterProfile> repeaterProfile(String token, String pk) async {
+    final response = await _send(
+      'GET',
+      _repeaterPath(pk, 'profile'),
+      token: token,
+    );
+    if (response.statusCode != 200) throw _error(response);
+    final json = _json(response);
+    String text(String key) => json[key] is String ? json[key] as String : '';
+    final claim = json['claim'];
+    final maintainers = json['maintainers'];
+    return PrizmRepeaterProfile(
+      hardware: text('hardware'),
+      firmware: text('firmware'),
+      hardwareSource: text('hardwareSource'),
+      hardwareAt: _time(json['hardwareAt']),
+      canEdit: json['canEdit'] == true,
+      maintainer: json['maintainer'] == true,
+      maintainers: [
+        if (maintainers is List)
+          for (final m in maintainers)
+            if (m is String) m,
+      ],
+      claim: claim is Map<String, dynamic> ? _claimFrom(claim) : null,
+    );
+  }
+
+  /// `PUT .../profile` with only [fields]: every field left out keeps its
+  /// stored value (and `null` clears `gainDbi` or `heightFt`). Fields the
+  /// server takes: `hardware`, `firmware`, `source`, `antenna`, `gainDbi`,
+  /// `heightFt`, `changedOn`. 403 for a non-maintainer.
+  Future<void> putRepeaterProfile(
+    String token,
+    String pk,
+    Map<String, Object?> fields,
+  ) async {
+    final response = await _send(
+      'PUT',
+      _repeaterPath(pk, 'profile'),
+      token: token,
+      body: fields,
+    );
+    if (response.statusCode != 200) throw _error(response);
+  }
+
+  /// The detected hardware only, so the antenna, power and notes stay as
+  /// the maintainers wrote them.
+  Future<void> putRepeaterHardware(
+    String token,
+    String pk, {
+    required String hardware,
+    required String firmware,
+  }) => putRepeaterProfile(token, pk, {
+    'hardware': hardware,
+    'firmware': firmware,
+    'source': 'app',
+  });
+
+  // ---- Public network data (no sign-in) ----
+
+  /// The hub's network numbers: `/api/stats` (nodes heard in the last 7
+  /// days), `/api/observers` (fixed observers seen in the last hour) and
+  /// `/api/prizm/mobile-observers` (phones observing now, optional).
+  Future<PrizmNetworkStats> networkStats({DateTime? now}) async {
+    final at = now ?? DateTime.now();
+    final results = await Future.wait([
+      _send('GET', '/api/stats'),
+      _send('GET', '/api/observers'),
+      _send(
+        'GET',
+        '/api/prizm/mobile-observers',
+      ).then<http.Response?>((r) => r, onError: (Object _) => null),
+    ]);
+    final stats = results[0]!;
+    final observers = results[1]!;
+    if (stats.statusCode != 200) throw _error(stats);
+    if (observers.statusCode != 200) throw _error(observers);
+    final counts = _json(stats)['counts'];
+    int count(String key) =>
+        counts is Map && counts[key] is int ? counts[key] as int : 0;
+    if (counts is! Map) throw const PrizmApiException(200, null);
+    var observersNow = 0;
+    final list = _json(observers)['observers'];
+    if (list is List) {
+      for (final o in list) {
+        if (o is! Map) continue;
+        final seen = _time(o['last_seen']);
+        if (seen != null && at.difference(seen) <= const Duration(hours: 1)) {
+          observersNow++;
+        }
+      }
+    }
+    final mobile = results[2];
+    final online = mobile != null && mobile.statusCode == 200
+        ? _json(mobile)['online']
+        : null;
+    return PrizmNetworkStats(
+      repeaters: count('repeaters'),
+      rooms: count('rooms'),
+      companions: count('companions'),
+      observersNow: observersNow,
+      phonesNow: online is int ? online : null,
+      fetchedAt: at,
+    );
+  }
+
+  /// When Prizm last heard [pk] (`/api/nodes/<pk>`) and its latest battery
+  /// reading (`/api/nodes/<pk>/battery`). Null when Prizm doesn't know it.
+  Future<PrizmNodeStatus?> nodeStatus(String pk) async {
+    final key = pk.toLowerCase();
+    final results = await Future.wait([
+      _send('GET', '/api/nodes/$key'),
+      _send(
+        'GET',
+        '/api/nodes/$key/battery?days=7',
+      ).then<http.Response?>((r) => r, onError: (Object _) => null),
+    ]);
+    final detail = results[0]!;
+    if (detail.statusCode == 404) return null;
+    if (detail.statusCode != 200) throw _error(detail);
+    final node = _json(detail)['node'];
+    if (node is! Map) return null;
+    final battery = results[1];
+    final batteryJson = battery != null && battery.statusCode == 200
+        ? _json(battery)
+        : const <String, dynamic>{};
+    final latest = batteryJson['latest_mv'];
+    final nodeMv = node['battery_mv'];
+    return PrizmNodeStatus(
+      pk: key,
+      name: node['name'] is String ? node['name'] as String : '',
+      role: node['role'] is String ? node['role'] as String : '',
+      lastHeard: _time(node['last_heard']) ?? _time(node['last_seen']),
+      batteryMv: latest is int ? latest : (nodeMv is int ? nodeMv : null),
+      batteryAt: latest is int ? _time(batteryJson['latest_ts']) : null,
+    );
   }
 
   /// `GET /api/config/observer-join`: where the broker is. Falls back to the

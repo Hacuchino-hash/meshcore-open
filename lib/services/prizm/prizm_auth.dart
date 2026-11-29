@@ -14,6 +14,10 @@ const String prizmCallbackPath = '/app/callback';
 const String prizmMyCoverageUrl = '$prizmBaseUrl/#/rx-coverage?mine=1';
 const String prizmCoverageMapUrl = '$prizmBaseUrl/#/rx-coverage';
 
+/// A node's page on Prizm; Prizm's links use the key in upper case.
+String prizmNodeUrl(String pkHex) =>
+    '$prizmBaseUrl/#/nodes/${pkHex.toUpperCase()}';
+
 String _base64Url(List<int> bytes) =>
     base64Url.encode(bytes).replaceAll('=', '');
 
