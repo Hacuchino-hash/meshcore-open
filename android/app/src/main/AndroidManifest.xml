@@ -15,6 +15,9 @@
     <!-- Foreground service permission for background BLE -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+    <!-- Prizm observer: GPS with the screen off while a radio is connected.
+         Never background location: the foreground service covers it. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <!-- Camera permission for QR code scanning -->
     <uses-permission android:name="android.permission.CAMERA"/>
@@ -28,7 +31,7 @@
         <service
             android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
             android:exported="false"
-            android:foregroundServiceType="connectedDevice"
+            android:foregroundServiceType="connectedDevice|location"
             android:stopWithTask="true" />
         <!-- Monochrome small icon for the background-connection notification -->
         <meta-data
@@ -55,9 +58,32 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- Links are read by app_links (Prizm sign-in), not pushed as
+                 Navigator routes. -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Prizm sign-in callback App Link; see PrizmCallbackActivity.kt.
+             Verified against https://mqtt.nodakmesh.org/.well-known/assetlinks.json. -->
+        <activity
+            android:name=".PrizmCallbackActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="https"
+                    android:host="mqtt.nodakmesh.org"
+                    android:path="/app/callback"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

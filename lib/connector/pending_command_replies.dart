@@ -73,6 +73,7 @@ int? replyCodeForCommand(Uint8List data) {
     case cmdSetPathHashMode:
     case cmdSendChannelData:
     case cmdSetDefaultFloodScope:
+    case cmdSignData:
       return respCodeOk;
     case cmdSendTxtMsg:
     case cmdSendLogin:
@@ -112,6 +113,10 @@ int? replyCodeForCommand(Uint8List data) {
       return respCodeAllowedRepeatFreq;
     case cmdGetDefaultFloodScope:
       return respCodeDefaultFloodScope;
+    case cmdSignStart:
+      return respCodeSignStart;
+    case cmdSignFinish:
+      return respCodeSignature;
   }
   return null;
 }

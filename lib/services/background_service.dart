@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 
@@ -29,6 +30,20 @@ class BackgroundService {
 
   bool _initialized = false;
   String? Function()? _languageOverrideProvider;
+  bool Function()? _wantsLocation;
+  List<ForegroundServiceTypes>? _runningTypes;
+
+  /// Whether the service should also declare the `location` type (the Prizm
+  /// observer reads GPS with the screen off). Android 14+ refuses that type
+  /// without a location permission, so it is only added when granted.
+  void setLocationProvider(bool Function()? wantsLocation) {
+    _wantsLocation = wantsLocation;
+  }
+
+  List<ForegroundServiceTypes> get _serviceTypes => [
+    ForegroundServiceTypes.connectedDevice,
+    if (_wantsLocation?.call() ?? false) ForegroundServiceTypes.location,
+  ];
 
   /// Allows the app to expose its current language override (e.g. from
   /// AppSettingsService) so the foreground notification matches the app UI
@@ -64,14 +79,26 @@ class BackgroundService {
     final running = await FlutterForegroundTask.isRunningService;
     if (running) return;
     final l10n = await _loadLocalizations();
-    await FlutterForegroundTask.startService(
-      notificationTitle: l10n.background_serviceTitle,
-      notificationText: l10n.background_serviceText,
-      notificationIcon: const NotificationIcon(
-        metaDataName: 'org.meshcore.open.NOTIFICATION_ICON',
-      ),
-      callback: startCallback,
-    );
+    Future<ServiceRequestResult> startWith(List<ForegroundServiceTypes> t) {
+      _runningTypes = t;
+      return FlutterForegroundTask.startService(
+        serviceTypes: t,
+        notificationTitle: l10n.background_serviceTitle,
+        notificationText: l10n.background_serviceText,
+        notificationIcon: const NotificationIcon(
+          metaDataName: 'org.meshcore.open.NOTIFICATION_ICON',
+        ),
+        callback: startCallback,
+      );
+    }
+
+    final types = _serviceTypes;
+    final result = await startWith(types);
+    // Android can refuse the location type (permission revoked meanwhile);
+    // the radio link must keep its service regardless.
+    if (result is ServiceRequestFailure && types.length > 1) {
+      await startWith(const [ForegroundServiceTypes.connectedDevice]);
+    }
   }
 
   Future<AppLocalizations> _loadLocalizations() async {
@@ -89,6 +116,17 @@ class BackgroundService {
     final preferred = WidgetsBinding.instance.platformDispatcher.locales;
     final match = basicLocaleListResolution(preferred, supported);
     return AppLocalizations.delegate.load(match);
+  }
+
+  /// Restarts a running service when its types should change. Call only
+  /// while the app is in the foreground: Android does not let a background
+  /// app start a location service.
+  Future<void> refreshServiceTypes() async {
+    if (!PlatformInfo.isAndroid) return;
+    if (!await FlutterForegroundTask.isRunningService) return;
+    if (listEquals(_runningTypes, _serviceTypes)) return;
+    await FlutterForegroundTask.stopService();
+    await start();
   }
 
   static Future<void> openBatteryOptimizationSettings() async {

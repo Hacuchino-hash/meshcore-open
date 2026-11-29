@@ -37,6 +37,7 @@ This copy is the NodakMesh fork; see [what NodakMesh changes](nodakmesh.md).
 22. [Offline Mode](offline-mode.md) - Read-only view of the last radio's contacts, channels and messages while no radio is connected, and the Connect sheet
 23. [Performance Profiling](performance-profiling.md) - Contributor reference: frame and memory baselines, HTTP capture retention, and resetting diagnostic recordings
 24. [Chess](games.md) - Play and watch chess games on a channel: invites, challenges, time per move, and how moves are sent and checked
+25. [Prizm Observer](prizm-observer.md) - Share what your radio hears, with GPS, to NodakMesh Prizm coverage maps: sign-in, claiming, privacy zones, and what is shared
 
 ## App Overview
 

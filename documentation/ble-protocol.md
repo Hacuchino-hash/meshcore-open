@@ -106,6 +106,9 @@ On unexpected disconnection, auto-reconnect with exponential backoff:
 | 30 | CMD_GET_CONTACT_BY_KEY | Get contact by public key |
 | 31 | CMD_GET_CHANNEL | Get channel definition |
 | 32 | CMD_SET_CHANNEL | Set channel name and PSK |
+| 33 | CMD_SIGN_START | Open a signing session; answers RESP_CODE_SIGN_START |
+| 34 | CMD_SIGN_DATA | `[34][bytes...]` appends to the data being signed (8 KiB max); OK, or ERR (no session, or too long) |
+| 35 | CMD_SIGN_FINISH | Signs everything since SIGN_START with the node's identity key; RESP_CODE_SIGNATURE or ERR |
 | 36 | CMD_SEND_TRACE_PATH | Request path trace |
 | 38 | CMD_SET_OTHER_PARAMS | Set misc parameters |
 | 39 | CMD_SEND_TELEMETRY_REQ | Request sensor telemetry |
@@ -144,6 +147,8 @@ On unexpected disconnection, auto-reconnect with exponential backoff:
 | 16 | RESP_CODE_CONTACT_MSG_RECV_V3 | Incoming direct message (v3) |
 | 17 | RESP_CODE_CHANNEL_MSG_RECV_V3 | Incoming channel message (v3) |
 | 18 | RESP_CODE_CHANNEL_INFO | Channel definition |
+| 19 | RESP_CODE_SIGN_START | `[19][reserved][max data length uint32 LE]` |
+| 20 | RESP_CODE_SIGNATURE | `[20][Ed25519 signature x64]` |
 | 21 | RESP_CODE_CUSTOM_VARS | Custom variables |
 | 24 | RESP_CODE_STATS | Companion radio stats |
 | 25 | RESP_CODE_AUTO_ADD_CONFIG | Auto-add flags |
@@ -264,6 +269,10 @@ Uses Flutter `Provider` with `ChangeNotifier`. The central state holder is `Mesh
 5. Storage stores are persisted (async)
 6. `notifyListeners()` triggers UI rebuilds
 7. Screens read current state via getters
+
+## Signing with the node's key
+
+`MeshCoreConnector.signWithNode(data)` sends SIGN_START, the data in 160-byte SIGN_DATA chunks and SIGN_FINISH, one signing at a time (the firmware has one buffer), and returns the 64-byte Ed25519 signature. The [Prizm observer](prizm-observer.md) uses it to claim a node and to sign its broker login token. The node signs whatever bytes it is given, so callers must check what they ask it to sign.
 
 ## CLI and application payloads
 

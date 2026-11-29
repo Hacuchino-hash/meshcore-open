@@ -397,6 +397,9 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _hasReceivedDeviceInfo = false;
   String? _manufacturerName;
   String? _firmwareVersionString;
+  String? _firmwareBuildDate;
+  // The firmware keeps one signing buffer; signings run one at a time.
+  Future<void> _signingTail = Future<void>.value();
   // Initial sync is serialized for predictable progress. Firmware exposes one
   // FIFO queued-message stream, so direct/room frames are buffered until after
   // contacts are known.
@@ -740,6 +743,9 @@ class MeshCoreConnector extends ChangeNotifier {
   String? get selfName => _selfName;
   String? get manufacturerName => _manufacturerName;
   String? get firmwareVersionString => _firmwareVersionString;
+
+  /// DEVICE_INFO build date (bytes 8..19), e.g. "13 Nov 2026".
+  String? get firmwareBuildDate => _firmwareBuildDate;
   double? get selfLatitude => _selfLatitude;
   double? get selfLongitude => _selfLongitude;
   List<DirectRepeater> get directRepeaters => _directRepeaters;
@@ -4679,6 +4685,46 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
+  /// Has the radio sign [data] with its identity key (CMD_SIGN_START, DATA in
+  /// [signDataChunkSize] chunks, FINISH) and returns the 64-byte Ed25519
+  /// signature. Throws [FirmwareCommandException] on ERR, [TimeoutException]
+  /// or [RadioNotConnectedException].
+  Future<Uint8List> signWithNode(Uint8List data) {
+    if (data.isEmpty || data.length > maxSignDataLen) {
+      throw ArgumentError.value(data.length, 'data', 'length out of range');
+    }
+    final result = _signingTail.then((_) => _signWithNode(data));
+    _signingTail = result.then<void>((_) {}, onError: (_) {});
+    return result;
+  }
+
+  Future<Uint8List> _signWithNode(Uint8List data) async {
+    await sendFrame(buildSignStartFrame(), waitForGenericAck: true);
+    for (var i = 0; i < data.length; i += signDataChunkSize) {
+      final end = math.min(i + signDataChunkSize, data.length);
+      await sendFrame(
+        buildSignDataFrame(data.sublist(i, end)),
+        waitForGenericAck: true,
+      );
+    }
+    final signature = Completer<Uint8List>();
+    final sub = receivedFrames.listen((frame) {
+      if (frame.length >= 1 + signatureSize &&
+          frame[0] == respCodeSignature &&
+          !signature.isCompleted) {
+        signature.complete(
+          Uint8List.fromList(frame.sublist(1, 1 + signatureSize)),
+        );
+      }
+    });
+    try {
+      await sendFrame(buildSignFinishFrame(), waitForGenericAck: true);
+      return await signature.future.timeout(const Duration(seconds: 5));
+    } finally {
+      await sub.cancel();
+    }
+  }
+
   Future<void> requestBatteryStatus({bool force = false}) async {
     if (!isConnected) return;
     if (_batteryRequested && !force) return;
@@ -7301,6 +7347,10 @@ class MeshCoreConnector extends ChangeNotifier {
       case respCodeErr:
         _handleErrorFrame(frame);
         break;
+      case respCodeSignStart:
+      case respCodeSignature:
+        // Read by signWithNode through receivedFrames.
+        break;
       default:
         debugPrint('Unknown frame code: $code');
     }
@@ -7541,6 +7591,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     _manufacturerName = readCString(20, 40);
     _firmwareVersionString = readCString(60, 20);
+    _firmwareBuildDate = readCString(8, 12);
 
     // Parse client_repeat from firmware v9+ (byte 80)
     if (frame.length >= 81) {

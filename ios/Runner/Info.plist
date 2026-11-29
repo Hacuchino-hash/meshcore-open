@@ -37,6 +37,8 @@
 	<string>This app uses Bluetooth to communicate with MeshCore devices.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>This app uses the camera to scan QR codes for joining communities.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>When you share coverage with NodakMesh Prizm, each packet your radio hears is tagged with where your phone heard it.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>This app connects to MeshCore devices on your Wi-Fi network.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

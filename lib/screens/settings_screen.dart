@@ -24,6 +24,7 @@ import 'radio_settings_screen.dart';
 import 'app_debug_log_screen.dart';
 import 'message_filter_settings_screen.dart';
 import 'ble_debug_log_screen.dart';
+import '../widgets/prizm_observer_status.dart';
 import '../widgets/radio_stats_entry.dart';
 import 'telemetry_screen.dart';
 import '../widgets/sync_progress_overlay.dart';
@@ -114,6 +115,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildLocationCardContent,
               ),
             ),
+
+            const PrizmObserverSettingsTile(),
 
             // APP SETTINGS
             SectionHeader(l10n.settings_appSettings),
