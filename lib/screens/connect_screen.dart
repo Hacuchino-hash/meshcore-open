@@ -9,7 +9,6 @@ import '../review_mode/review_mode_entry.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/platform_info.dart';
 import '../widgets/adaptive_app_bar_title.dart';
-import '../widgets/get_node_banner.dart';
 import '../widgets/mesh_ui.dart';
 import 'scanner_screen.dart';
 import 'tcp_screen.dart';
@@ -150,7 +149,6 @@ class _ConnectScreenState extends State<ConnectScreen>
           ],
         ),
       ),
-      bottomNavigationBar: const GetNodeBanner(),
     );
   }
 }

@@ -343,20 +343,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get scanner_enableBluetooth => 'Zapnout Bluetooth';
 
   @override
-  String get scanner_getNodeTitle => 'Potřebujete nový uzel?';
-
-  @override
-  String get scanner_getNodeBody =>
-      'Velikost peněženky, běží na MeshCore, dvoupásmové GPS, vodotěsný, baterie na 5 dní.';
-
-  @override
-  String get scanner_getNodeAction => 'Pořídit zde';
-
-  @override
-  String get scanner_getNodeDisclosure =>
-      'Affiliate odkaz: každý nákup podporuje MeshCore Open.';
-
-  @override
   String get scanner_bluetoothWebUnsupported =>
       'Bluetooth není v prohlížeči dostupný. Připojte se místo toho přes USB.';
 

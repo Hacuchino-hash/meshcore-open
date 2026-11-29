@@ -49,3 +49,7 @@ Most of the fork lives in files upstream rarely touches. When merging, watch the
 - `lib/l10n/*.arb`: `appTitle`, `themes_default`, the notification-reply and battery strings, and the `nodakmesh_*` keys. Regenerate with `flutter gen-l10n`.
 - `pubspec.yaml`: the Archivo font entry and the `flutter_launcher_icons` block.
 - Platform runners: display names in `AndroidManifest.xml`, `Info.plist` files, `MainMenu.xib`, `my_application.cc`, `main.cpp`, `Runner.rc`, `web/`.
+
+## No store banner
+
+Upstream shows a "Need a new node?" banner on the connect screen with an affiliate link that a DNS record controls. NodakMesh removes the banner and the lookup behind it.

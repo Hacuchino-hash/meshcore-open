@@ -346,20 +346,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanner_enableBluetooth => 'Ative o Bluetooth';
 
   @override
-  String get scanner_getNodeTitle => 'Precisa de um novo nó?';
-
-  @override
-  String get scanner_getNodeBody =>
-      'Do tamanho de uma carteira, roda MeshCore, GPS dual-band, à prova d\'água, bateria para 5 dias.';
-
-  @override
-  String get scanner_getNodeAction => 'Compre aqui';
-
-  @override
-  String get scanner_getNodeDisclosure =>
-      'Link de afiliado: cada compra apoia o MeshCore Open.';
-
-  @override
   String get scanner_bluetoothWebUnsupported =>
       'A funcionalidade Bluetooth não está disponível no navegador. Conecte-se via USB em vez disso.';
 
@@ -9127,20 +9113,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get scanner_enableBluetooth => 'Ativar Bluetooth';
-
-  @override
-  String get scanner_getNodeTitle => 'Precisa de um novo nó?';
-
-  @override
-  String get scanner_getNodeBody =>
-      'Tamanho de carteira, corre MeshCore, GPS dual-band, à prova de água, bateria para 5 dias.';
-
-  @override
-  String get scanner_getNodeAction => 'Obtenha um aqui';
-
-  @override
-  String get scanner_getNodeDisclosure =>
-      'Ligação de afiliado: cada compra apoia o MeshCore Open.';
 
   @override
   String get scanner_bluetoothWebUnsupported =>
