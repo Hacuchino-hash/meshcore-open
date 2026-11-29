@@ -188,7 +188,7 @@ class CustomTheme {
       id: '${presetIdPrefix}meshcore',
       name: 'MeshCore',
       background: Color(0xFF0B1220),
-      accent: Color(0xFF0EA5E9),
+      accent: Color(0xFF38BDF8),
     ),
     CustomTheme(
       id: '${presetIdPrefix}meshcore_light',
